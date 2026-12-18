@@ -26,11 +26,9 @@ Login, accounts and gameplay run on the club server. The landing page never coll
 
 ## Assets
 
-The light palette, depth and typography come from the GameClub mini app. On phones the home gallery opens with a full-width Hokm tile, then football and Ludo side by side. Each board clips to its rounded frame while an original piece extends above its top edge.
-
 All eight animated previews use artwork from AsoTaas GameClub. The billiard table, balls, cue, football pitch, discs, football and Snakes and Ladders board are the original game WebP assets. Other preview elements use the game’s card, board, paper and piece graphics rendered as HTML and SVG. Only the presentation is included here. [Preview styles](assets/css/previews.css) control the layout and movement.
 
-The hero is a transparent 3D render based on the in-game Café Night Hokm deck, the original suit outlines and the Ludo dice. The site mark combines the same spade and five pips. These are promotional compositions. The game detail pages offer a pause control. Reduced-motion preferences disable animations.
+The hero is a new 3D render based on the in-game Café Night Hokm deck, the original suit outlines and the Ludo dice. The site mark combines the same spade and five pips. These are promotional compositions. The game detail pages offer a pause control. Reduced-motion preferences disable animations.
 
 ### Typefaces
 
