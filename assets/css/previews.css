@@ -189,14 +189,10 @@
 .pv-sn-run { transform: translate(45%,75%) }
 .tile .pv-ef-row b { animation-delay: calc(var(--d) - 3s); clip-path: none }
 .tile .pv-ef-mark { animation-delay: -1.3s }
-.tile .pv-hokm { --cs: min(25cqw,32cqh); --f1: #ae4a51; --f2: #7e2130; --f3: #340b16 }
-.tile .pv-hokm .pv-hand { bottom: calc(var(--cs) * -.42) }
-.tile .pv-hokm .pv-pile { top: 13% !important }
-.tile .pv-fly-a { animation-delay: -1.12s }
-.tile .pv-fly-b { animation-delay: .5s }
-.tile .pv-ludo { background: radial-gradient(90% 90% at 50% 35%,#3f587d,#101e38) }
+.tile .pv-hokm > * { display: none }
+.tile .pv-ludo { background: radial-gradient(90% 90% at 50% 35%,#1F4A37,#0F2A22) }
 .tile .pv-board { height: 104%; transform: perspective(610px) rotateX(28deg) rotateZ(-18deg) scale(1.12); top: 2% }
-.tile .pv-dice { top: 14%; right: 10%; transform: rotate(16deg); animation-delay: -.7s; width: 18% }
+.tile .pv-dice { top: 24%; right: max(47px,26%); transform: rotate(16deg); animation-delay: -.7s; width: 18% }
 .tile .pv-dice .f { animation-delay: -.7s }
 .tile .pv-fb-in { width: max(160cqw,157cqh) }
 .tile .pv-bl { background: #12442f }
@@ -204,6 +200,10 @@
 .tile .pv-bb { width: 4.4% }
 .tile .pv-cue { top: 38%; transform: translateY(-50%) rotate(-90deg) scaleY(1.4) }
 .tile .pv-fbb { width: 7.3% }
+/* Keep the goalkeeper clear of the bookmark on compact cards. */
+@container (max-width: 275px) {
+  .tile .pv-fb-in > .pv-fd { left: 54% !important; top: 6% !important }
+}
 .tile .pv-fd { width: 14% }
 .tile .pv-dv-in { width: max(95cqw,113cqh); transform: translate(-50%,-48%) rotate(-8deg) }
 .tile .pv-lg-sheet { height: 113%; transform: translate(-50%,-45%) rotate(9deg) }
