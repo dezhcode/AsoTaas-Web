@@ -1,2 +1,23 @@
 # AsoTaas-Web
-Public landing page for AsoTaas GameClub. Website files only.
+
+Persian (RTL) landing site for the AsoTaas online game club. The site is static HTML, CSS and plain JavaScript. It has no package dependencies or build step.
+
+## Run locally
+
+From the repository root, run `python3 -m http.server 8000` and open [the home page](http://localhost:8000). Use an HTTP server so browsers can load the shared SVG icons.
+
+## Pages
+
+- [Home](index.html) introduces the club, the games and play modes.
+- [Games](games.html) includes search, category filters and a random pick from the matching games. Each game has a standalone page in [games/](games/).
+- [Guide](guide.html), [FAQ](faq.html) and [Download](download.html) cover onboarding, inviting friends and getting the Android app.
+
+The HTML contains the page content and links. Styles live in [site.css](assets/css/site.css) and interactions in [site.js](assets/js/site.js). Game rules remain readable when JavaScript is disabled. Serve the root and its subdirectories together. All internal links are relative.
+
+## Service links
+
+Login, accounts and gameplay run on the club server. The landing page never collects credentials. The original paths under `/gameclub-preview/game.php/` use `https://asotaasgo.com` as the external origin so links also work from a separate static host. If the web gateway runs elsewhere, replace that URL prefix in the HTML pages and verify the login and eight lobby routes on the target host. The full rulebook uses `/obour/gc/help.html`. The Android link points to the Myket package `dezhcode.AsoTas.app`.
+
+## Assets
+
+Tasi and the app icon are AsoTaas brand assets. The game illustrations are locally rendered WebP files. The Ludo board comes from the previous landing page. Local webfonts are distributed under the SIL Open Font License. See [Lalezar](assets/fonts/Lalezar-OFL.txt) and [Vazirmatn](assets/fonts/Vazirmatn-OFL.txt).
