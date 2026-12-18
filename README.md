@@ -26,4 +26,10 @@ Login, accounts and gameplay run on the club server. The landing page never coll
 
 ## Assets
 
-Tasi and the app icon are AsoTaas brand assets. The game illustrations are locally rendered WebP files. The Ludo board comes from the previous landing page. Local webfonts are distributed under the SIL Open Font License. See [Lalezar](assets/fonts/Lalezar-OFL.txt) and [Vazirmatn](assets/fonts/Vazirmatn-OFL.txt).
+Tasi and the app icon are AsoTaas brand assets. The game illustrations are locally rendered WebP files. The Ludo board comes from the previous landing page.
+
+### Typefaces
+
+The site uses the GameClub webfonts. Rokh Black (900) is used for the wordmark, main headings and game names. Rokh ExtraBold (800) is used for subheadings. Peyda (400, 600, 700 and 800) is used for body text, controls and labels. The fonts are served locally in WOFF2 format.
+
+Rokh © 2022 Kamyab Jafari. Peyda © 2019 FontIran. These fonts retain their original copyright and [FontIran licensing terms](https://fontiran.com/licenses).
