@@ -3,137 +3,126 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#081714">
-  <title>بازی فوتبال آنلاین | آس و تاس</title>
-  <meta name="description" content="راهنمای فوتبال ۲ نفره در باشگاه آس و تاس. تیم خود را بچینید، از دیواره‌ها پاس بگیرید و با یک شوت حساب‌شده دروازه را باز کنید.">
-  <meta property="og:title" content="بازی فوتبال آنلاین | آس و تاس">
-  <meta property="og:description" content="راهنمای فوتبال ۲ نفره در باشگاه آس و تاس. تیم خود را بچینید، از دیواره‌ها پاس بگیرید و با یک شوت حساب‌شده دروازه را باز کنید.">
+  <meta name="theme-color" content="#4614ac">
+  <title>فوتبال آنلاین | روش بازی و قوانین | آس و تاس</title>
+  <meta name="description" content="تیمت رو بچین، از دیواره‌ها پاس بگیر و توپ رو از خط دروازه رد کن. آموزش فوتبال و ورود به میز بازی در آس و تاس.">
+  <meta property="og:title" content="فوتبال آنلاین | روش بازی و قوانین | آس و تاس">
+  <meta property="og:description" content="تیمت رو بچین، از دیواره‌ها پاس بگیر و توپ رو از خط دروازه رد کن. آموزش فوتبال و ورود به میز بازی در آس و تاس.">
   <meta property="og:locale" content="fa_IR">
   <meta property="og:type" content="website">
-  <link rel="icon" type="image/svg+xml" href="../assets/images/mark.svg">
+  <link rel="icon" type="image/png" href="../assets/images/icon.png">
   <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/Rokh-Black.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/Peyda-400.woff2" crossorigin>
   <link rel="stylesheet" href="../assets/css/site.css">
-  <link rel="stylesheet" href="../assets/css/previews.css">
   <script defer src="../assets/js/site.js"></script>
 </head>
-<body class="single">
+<body class="game">
   <a href="#main" class="skip">رفتن به محتوای اصلی</a>
   <header class="bar">
-    <div class="wrap bar-inner">
-      <a class="brand" href="../index.html" aria-label="آس و تاس، خانه"><img width="40" height="46" src="../assets/images/mark.svg" alt=""><span>آس و تاس</span></a>
-      <nav id="menu" aria-label="منوی اصلی">
+      <div class="wrap bar-inner">
+        <a class="brand" href="../index.html" aria-label="آس و تاس، خانه">
+          <svg aria-hidden="true" viewBox="0 0 56 54" width="51" height="49">
+            <g transform="rotate(-14 28 27)">
+              <rect x="15" y="13" width="36" height="36" rx="10" fill="#ffac12"/>
+              <rect x="10" y="6" width="38" height="38" rx="10" fill="#ffda37"/>
+              <path d="M18 10h15" stroke="#fff2ac" stroke-width="2.5" stroke-linecap="round"/>
+              <g fill="#421596"><circle cx="20" cy="16" r="3.35"/><circle cx="38" cy="16" r="3.35"/><circle cx="29" cy="25" r="3.35"/><circle cx="20" cy="34" r="3.35"/><circle cx="38" cy="34" r="3.35"/></g>
+            </g>
+          </svg><span>آس و تاس</span>
+        </a>
+        <nav id="menu" aria-label="منوی اصلی">
           <a href="../index.html">خانه</a>
           <a href="../games.html" aria-current="page">بازی‌ها</a>
           <a href="../guide.html">راهنمای بازی</a>
-          <a href="../faq.html">سؤالات متداول</a>
-      </nav>
-      <div class="account">
-        <a hidden class="saved-link" href="../games.html?saved=1" aria-label="بازی‌های نشان‌شده" title="بازی‌های نشان‌شده"><svg class="i i-bookmark" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#bookmark"></use></svg></a>
-        <a class="btn login" href="https://asotaasgo.com/gameclub-preview/game.php/login" aria-label="ورود به باشگاه"><svg class="i i-user" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#user"></use></svg><span>ورود<span class="extended"> به باشگاه</span></span></a>
+          <a href="../faq.html">سوالات متداول</a>
+        </nav>
+        <a class="btn login" href="https://asotaasgo.com/gameclub-preview/game.php/login"><svg class="i i-user" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#user"></use></svg>ورود به باشگاه</a>
+        <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="menu" aria-label="منو" hidden><svg class="i i-menu" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#menu"></use></svg><svg class="i i-close" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#close"></use></svg></button>
       </div>
-      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="menu" aria-label="منو" hidden><svg class="i i-menu" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#menu"></use></svg><svg class="i i-close" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#close"></use></svg></button>
-    </div>
-  </header>
+    </header>
   <main id="main">
-    <section class="wrap detail">
-      <div class="game-copy">
-        <a class="text-link back" href="../games.html"><svg class="i i-right" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#right"></use></svg>همهٔ بازی‌ها</a>
-        <h1>فوتبال</h1>
-        <div class="stats">
-          <span><svg class="i i-users" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#users"></use></svg>۲ نفره</span>
-          <span>ورزشی</span>
-          <span>بازی نوبتی</span>
+    <section class="purple detail-top football">
+      <div class="wrap detail">
+        <div class="detail-info">
+          <nav class="crumb" aria-label="مسیر صفحه"><a href="../games.html">بازی‌ها</a><svg class="i i-left" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#left"></use></svg><span>ورزشی</span></nav>
+          <h1>فوتبال</h1>
+          <div class="meta"><span><svg class="i i-users" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#users"></use></svg>۲ نفره</span><span>بازی نوبتی</span></div>
+          <p>تیمت رو بچین، از دیواره‌ها پاس بگیر و توپ رو از خط دروازه رد کن.</p>
+          <div class="actions">
+            <a class="btn primary" href="https://asotaasgo.com/gameclub-preview/game.php/football-lobby.html"><svg class="i i-gamepad" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#gamepad"></use></svg>شروع فوتبال</a>
+            <button type="button" class="btn ghost share" hidden><svg class="i i-share" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#share"></use></svg>اشتراک‌گذاری</button>
+          </div>
+          <div class="share-msg" role="status"></div>
         </div>
-        <p>تیم خود را بچینید، از دیواره‌ها پاس بگیرید و با یک شوت حساب‌شده دروازه را باز کنید.</p>
-        <div class="actions">
-          <a class="btn primary" href="https://asotaasgo.com/gameclub-preview/game.php/football-lobby.html"><svg class="i i-play" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#play"></use></svg>ورود به بازی</a>
-          <button type="button" hidden class="save round " data-save="football" data-label="فوتبال" aria-pressed="false" aria-label="نشان کردن فوتبال"><svg class="i i-bookmark" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#bookmark"></use></svg></button>
-          <button type="button" class="round share" hidden aria-label="اشتراک‌گذاری فوتبال" title="اشتراک‌گذاری"><svg class="i i-share" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#share"></use></svg></button>
+        <div class="detail-art" aria-hidden="true">
+          <div class="burst"></div><div class="sparks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <img src="../assets/images/football.webp" class="main-piece" alt="" loading="eager" draggable="false">
         </div>
-        <div class="share-msg" role="status" dir="auto"></div>
       </div>
-      <div class="showcase" role="group" aria-label="پیش‌نمایش بازی فوتبال">
-        <div class="scene view-football" aria-hidden="true"><div class="pv pv-fb" aria-hidden="true"><div class="pv-fb-in">
-      <img class="pv-fd" src="../assets/images/fb-disc-lions.webp" alt="" draggable="false" style="left:63%;top:5.6%">
-      <span class="pv-layer pv-kick"><img class="pv-fd" src="../assets/images/fb-disc-eagles.webp" alt="" draggable="false" style="left:38%;top:14.6%"></span>
-      <span class="pv-layer pv-shot"><img class="pv-fbb" src="../assets/images/fb-ball.webp" alt="" draggable="false" style="left:49%;top:10.6%"></span></div></div></div>
-        <button class="round toggle-preview" type="button" aria-label="توقف پیش‌نمایش" hidden><svg class="i i-play" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#play"></use></svg><svg class="i i-pause" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#pause"></use></svg></button>
+      <svg class="wave" aria-hidden="true" viewBox="0 0 1440 75" preserveAspectRatio="none">
+      <path fill="currentColor" d="M0 13C230 83 473 79 710 47S1175 -4 1440 34V75H0Z"/>
+    </svg>
+    </section>
+    <article class="wrap reading how">
+      <h2 class="section-title">چطور <em>فوتبال</em> بازی کنم؟</h2>
+      <ol class="steps">
+        <li><h3>تیمت رو بچین</h3><p>یه چیدمان برای حمله و یکی برای دفاع انتخاب کن. دروازهٔ خودت همیشه پایین زمینه.</p></li>
+        <li><h3>نشونه بگیر</h3><p>مهره رو خلاف جهت شوت بکش و رها کن. هرچی بیشتر عقب بکشی، ضربه قوی‌تر می‌شه. اگه روی خود مهره رها کنی، شوت لغو می‌شه.</p></li>
+        <li><h3>گل بزن</h3><p>هر نوبت یه ضربه داری. وقتی کل توپ از خط رد بشه گل حساب می‌شه. بسته به تنظیم میز، اولین بازیکنی که به ۲، ۳ یا ۵ گل برسه می‌بره.</p></li>
+      </ol>
+      <aside class="tip"><svg class="i i-bulb" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#bulb"></use></svg><p>گل مستقیم از ضربهٔ شروع حساب نمی‌شه. اگه توپ رو نزدیک مهرهٔ دیگهٔ خودت نگه داری و پاس کامل بشه، نوبتت ادامه پیدا می‌کنه.</p></aside>
+      <a class="btn soft" href="../guide.html#friends"><svg class="i i-users" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#users"></use></svg>راهنمای بازی با دوستان</a>
+    </article>
+    <section class="wrap related">
+      <div class="section-heading">
+        <h2 class="section-title">بازی‌های <em>دیگه</em></h2>
+        <a class="see-all" href="../games.html"><svg class="i i-grid" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#grid"></use></svg>همه بازی‌ها</a>
       </div>
-    </section>
-    <section class="wrap rules">
-      <h2 class="heading">روش بازی فوتبال</h2>
-      <ol class="steps"><li><h3>چیدمان تیم</h3><p>یک چیدمان برای حمله و یکی برای دفاع انتخاب کنید. دروازهٔ خودتان همیشه پایین زمین است.</p></li><li><h3>هدف‌گیری</h3><p>مهره را خلاف جهت شوت بکشید و رها کنید. هرچه بیشتر عقب بکشید، ضربه قوی‌تر می‌شود. برای لغو، روی خود مهره رها کنید.</p></li><li><h3>گل پیروزی</h3><p>در هر نوبت یک ضربه دارید. تمام توپ باید از خط دروازه بگذرد. بسته به تنظیم میز، اولین بازیکنی که به ۲، ۳ یا ۵ گل برسد پیروز است.</p></li></ol>
-      <aside class="tip"><svg class="i i-bulb" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#bulb"></use></svg><p>گل مستقیم از ضربهٔ شروع حساب نمی‌شود. اگر پاس به مهرهٔ دیگر تیمتان کامل شود، نوبت شما ادامه پیدا می‌کند.</p></aside>
-      <a class="text-link" href="https://asotaasgo.com/obour/gc/help.html">قوانین کامل بازی‌ها<svg class="i i-arrow" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#arrow"></use></svg></a>
-    </section>
-    <section class="wrap related reveal">
-      <div class="section-bar"><h2 class="heading">بازی‌های دیگر</h2><a class="text-link" href="../games.html">همهٔ بازی‌ها<svg class="i i-arrow" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#arrow"></use></svg></a></div>
-      <div class="grid"><article class="tile" data-game="billiard" data-kind="ورزشی" data-name="بیلیارد" data-seats="2 4">
-          <a class="tile-link" href="../games/billiard.html">
-            <div class="scene view-billiard" aria-hidden="true"><div class="pv pv-bl" aria-hidden="true"><div class="pv-bl-in">
-      <img class="pv-bb" src="../assets/images/bl-ball-8.webp" alt="" draggable="false" style="left:37%;top:21%"><img class="pv-bb" src="../assets/images/bl-ball-10.webp" alt="" draggable="false" style="left:63%;top:27%"><img class="pv-bb" src="../assets/images/bl-ball-3.webp" alt="" draggable="false" style="left:41%;top:35%"><img class="pv-bb" src="../assets/images/bl-ball-13.webp" alt="" draggable="false" style="left:61%;top:11%"><img class="pv-bb" src="../assets/images/bl-ball-9.webp" alt="" draggable="false" style="left:29%;top:9%">
-      <span class="pv-layer pv-bl-pot"><img class="pv-bb" src="../assets/images/bl-ball-1.webp" alt="" draggable="false" style="left:50%;top:16.5%"></span>
-      <span class="pv-layer pv-bl-cb"><img class="pv-bb" src="../assets/images/bl-ball-0.webp" alt="" draggable="false" style="left:50%;top:33%"></span>
-      <span class="pv-layer pv-bl-stick"><img class="pv-cue" src="../assets/images/bl-cue.webp" alt="" draggable="false"></span></div></div></div>
-            <div class="tile-caption">
-              <h3>بیلیارد</h3>
-              <span class="player-count"><svg class="i i-users" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#users"></use></svg>۲ یا ۴ نفره</span>
-            </div>
-          </a>
-          <button type="button" hidden class="save round " data-save="billiard" data-label="بیلیارد" aria-pressed="false" aria-label="نشان کردن بیلیارد"><svg class="i i-bookmark" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#bookmark"></use></svg></button>
-        </article>
-        <article class="tile" data-game="ludo" data-kind="رومیزی" data-name="منچ" data-seats="2 4">
-          <a class="tile-link" href="../games/ludo.html">
-            <div class="scene view-ludo" aria-hidden="true"><div class="pv pv-ludo" aria-hidden="true"><div class="pv-board"><svg viewBox="-.5 -.5 16 16" aria-hidden="true"><rect x="-.5" y="-.5" width="16" height="16" rx="1.4" fill="#0A1914"/><rect x="0.55" y="0.55" width="4.9" height="4.9" rx="1.2" fill="#4C8DFF"/><circle cx="2.1" cy="2.1" r=".62" fill="rgba(0,0,0,.2)"/><circle cx="3.9" cy="2.1" r=".62" fill="rgba(0,0,0,.2)"/><circle cx="2.1" cy="3.9" r=".62" fill="rgba(0,0,0,.2)"/><circle cx="3.9" cy="3.9" r=".62" fill="rgba(0,0,0,.2)"/><rect x="9.55" y="0.55" width="4.9" height="4.9" rx="1.2" fill="#FF5A6A"/><circle cx="11.1" cy="2.1" r=".62" fill="rgba(0,0,0,.2)"/><circle cx="12.9" cy="2.1" r=".62" fill="rgba(0,0,0,.2)"/><circle cx="11.1" cy="3.9" r=".62" fill="rgba(0,0,0,.2)"/><circle cx="12.9" cy="3.9" r=".62" fill="rgba(0,0,0,.2)"/><rect x="9.55" y="9.55" width="4.9" height="4.9" rx="1.2" fill="#2FC584"/><circle cx="11.1" cy="11.1" r=".62" fill="rgba(0,0,0,.2)"/><circle cx="12.9" cy="11.1" r=".62" fill="rgba(0,0,0,.2)"/><circle cx="11.1" cy="12.9" r=".62" fill="rgba(0,0,0,.2)"/><circle cx="12.9" cy="12.9" r=".62" fill="rgba(0,0,0,.2)"/><rect x="0.55" y="9.55" width="4.9" height="4.9" rx="1.2" fill="#FFC531"/><circle cx="2.1" cy="11.1" r=".62" fill="rgba(0,0,0,.2)"/><circle cx="3.9" cy="11.1" r=".62" fill="rgba(0,0,0,.2)"/><circle cx="2.1" cy="12.9" r=".62" fill="rgba(0,0,0,.2)"/><circle cx="3.9" cy="12.9" r=".62" fill="rgba(0,0,0,.2)"/><rect x="1.07" y="6.07" width=".86" height=".86" rx=".2" fill="#4C8DFF"/><rect x="2.07" y="6.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="3.07" y="6.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="4.07" y="6.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="5.07" y="6.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="6.07" y="5.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="6.07" y="4.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="6.07" y="3.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="6.07" y="2.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="6.07" y="1.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="6.07" y="0.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="7.07" y="0.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="8.07" y="0.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="8.07" y="1.07" width=".86" height=".86" rx=".2" fill="#FF5A6A"/><rect x="8.07" y="2.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="8.07" y="3.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="8.07" y="4.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="8.07" y="5.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="9.07" y="6.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="10.07" y="6.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="11.07" y="6.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="12.07" y="6.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="13.07" y="6.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="14.07" y="6.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="14.07" y="7.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="14.07" y="8.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="13.07" y="8.07" width=".86" height=".86" rx=".2" fill="#2FC584"/><rect x="12.07" y="8.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="11.07" y="8.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="10.07" y="8.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="9.07" y="8.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="8.07" y="9.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="8.07" y="10.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="8.07" y="11.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="8.07" y="12.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="8.07" y="13.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="8.07" y="14.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="7.07" y="14.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="6.07" y="14.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="6.07" y="13.07" width=".86" height=".86" rx=".2" fill="#FFC531"/><rect x="6.07" y="12.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="6.07" y="11.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="6.07" y="10.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="6.07" y="9.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="5.07" y="8.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="4.07" y="8.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="3.07" y="8.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="2.07" y="8.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="1.07" y="8.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="0.07" y="8.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="0.07" y="7.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="0.07" y="6.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="1.07" y="7.07" width=".86" height=".86" rx=".2" fill="#4C8DFF"/><rect x="2.07" y="7.07" width=".86" height=".86" rx=".2" fill="#4C8DFF"/><rect x="3.07" y="7.07" width=".86" height=".86" rx=".2" fill="#4C8DFF"/><rect x="4.07" y="7.07" width=".86" height=".86" rx=".2" fill="#4C8DFF"/><rect x="5.07" y="7.07" width=".86" height=".86" rx=".2" fill="#4C8DFF"/><rect x="7.07" y="1.07" width=".86" height=".86" rx=".2" fill="#FF5A6A"/><rect x="7.07" y="2.07" width=".86" height=".86" rx=".2" fill="#FF5A6A"/><rect x="7.07" y="3.07" width=".86" height=".86" rx=".2" fill="#FF5A6A"/><rect x="7.07" y="4.07" width=".86" height=".86" rx=".2" fill="#FF5A6A"/><rect x="7.07" y="5.07" width=".86" height=".86" rx=".2" fill="#FF5A6A"/><rect x="13.07" y="7.07" width=".86" height=".86" rx=".2" fill="#2FC584"/><rect x="12.07" y="7.07" width=".86" height=".86" rx=".2" fill="#2FC584"/><rect x="11.07" y="7.07" width=".86" height=".86" rx=".2" fill="#2FC584"/><rect x="10.07" y="7.07" width=".86" height=".86" rx=".2" fill="#2FC584"/><rect x="9.07" y="7.07" width=".86" height=".86" rx=".2" fill="#2FC584"/><rect x="7.07" y="13.07" width=".86" height=".86" rx=".2" fill="#FFC531"/><rect x="7.07" y="12.07" width=".86" height=".86" rx=".2" fill="#FFC531"/><rect x="7.07" y="11.07" width=".86" height=".86" rx=".2" fill="#FFC531"/><rect x="7.07" y="10.07" width=".86" height=".86" rx=".2" fill="#FFC531"/><rect x="7.07" y="9.07" width=".86" height=".86" rx=".2" fill="#FFC531"/><path d="M6 6L7.5 7.5L6 9z" fill="#4C8DFF"/><path d="M6 6L9 6L7.5 7.5z" fill="#FF5A6A"/><path d="M9 6L9 9L7.5 7.5z" fill="#2FC584"/><path d="M6 9L9 9L7.5 7.5z" fill="#FFC531"/></svg>
-      <span class="pv-pawn" style="left:56.25%;top:18.75%"><svg viewBox="0 0 40 50" aria-hidden="true"><ellipse cx="20" cy="47.5" rx="13" ry="2.6" fill="rgba(0,0,0,.35)"/>
-    <circle cx="20" cy="40" r="14" fill="#C93447"/><circle cx="20" cy="37" r="14" fill="#fff"/><circle cx="20" cy="37" r="11" fill="#FF5A6A"/>
-    <path d="M20 30.2l2 4.1 4.5.6-3.3 3.1.8 4.5-4-2.2-4 2.2.8-4.5-3.3-3.1 4.5-.6z" fill="#fff" fill-opacity=".92"/>
-    <path d="M11.5 33a9.5 9.5 0 0 1 7-6" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2.2" stroke-linecap="round"/>
-    </svg></span><span class="pv-pawn" style="left:81.25%;top:56.25%"><svg viewBox="0 0 40 50" aria-hidden="true"><ellipse cx="20" cy="47.5" rx="13" ry="2.6" fill="rgba(0,0,0,.35)"/>
-    <circle cx="20" cy="40" r="14" fill="#1E8A5E"/><circle cx="20" cy="37" r="14" fill="#fff"/><circle cx="20" cy="37" r="11" fill="#2FC584"/>
-    <path d="M20 30.2l2 4.1 4.5.6-3.3 3.1.8 4.5-4-2.2-4 2.2.8-4.5-3.3-3.1 4.5-.6z" fill="#fff" fill-opacity=".92"/>
-    <path d="M11.5 33a9.5 9.5 0 0 1 7-6" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2.2" stroke-linecap="round"/>
-    </svg></span>
-      <span class="pv-layer pv-hop"><span class="pv-pawn" style="left:12.50%;top:43.75%"><svg viewBox="0 0 40 50" aria-hidden="true"><ellipse cx="20" cy="47.5" rx="13" ry="2.6" fill="rgba(0,0,0,.35)"/>
-    <circle cx="20" cy="40" r="14" fill="#2B62D6"/><circle cx="20" cy="37" r="14" fill="#fff"/><circle cx="20" cy="37" r="11" fill="#4C8DFF"/>
-    <path d="M20 30.2l2 4.1 4.5.6-3.3 3.1.8 4.5-4-2.2-4 2.2.8-4.5-3.3-3.1 4.5-.6z" fill="#fff" fill-opacity=".92"/>
-    <path d="M11.5 33a9.5 9.5 0 0 1 7-6" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2.2" stroke-linecap="round"/>
-    </svg></span></span></div>
-      <span class="pv-dice"><span class="f f2"><i></i><i></i></span><span class="f f4"><i></i><i></i><i></i><i></i></span></span></div></div>
-            <div class="tile-caption">
-              <h3>منچ</h3>
-              <span class="player-count"><svg class="i i-users" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#users"></use></svg>۲ یا ۴ نفره</span>
-            </div>
-          </a>
-          <button type="button" hidden class="save round " data-save="ludo" data-label="منچ" aria-pressed="false" aria-label="نشان کردن منچ"><svg class="i i-bookmark" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#bookmark"></use></svg></button>
-        </article>
-        <article class="tile" data-game="snakes" data-kind="رومیزی" data-name="مار و پله" data-seats="2 3 4">
-          <a class="tile-link" href="../games/snakes.html">
-            <div class="scene view-snakes" aria-hidden="true"><div class="pv pv-sn" aria-hidden="true"><div class="pv-sn-in"><img loading="lazy" src="../assets/images/sn-board.webp" alt="" draggable="false">
-      <span class="pv-layer pv-sn-s" style="transform:translate(65%,45%)"><b class="pv-snp" style="--pc:#4C8DFF"></b></span><span class="pv-layer pv-sn-s" style="transform:translate(25%,25%)"><b class="pv-snp" style="--pc:#FF5A6A"></b></span>
-      <span class="pv-layer pv-sn-run"><b class="pv-snp" style="--pc:#FFC531"></b></span></div></div></div>
-            <div class="tile-caption">
-              <h3>مار و پله</h3>
-              <span class="player-count"><svg class="i i-users" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#users"></use></svg>۲ تا ۴ نفره</span>
-            </div>
-          </a>
-          <button type="button" hidden class="save round " data-save="snakes" data-label="مار و پله" aria-pressed="false" aria-label="نشان کردن مار و پله"><svg class="i i-bookmark" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#bookmark"></use></svg></button>
-        </article></div>
+      <div class="game-grid">
+        <a href="../games/billiard.html" class="tile billiard" data-kind="ورزشی" data-game="billiard" data-name="بیلیارد">
+          <div class="art"><img src="../assets/images/billiard.webp" class="" alt="" loading="lazy" draggable="false"></div>
+          <div class="tile-body">
+            <div><h3>بیلیارد</h3><span><svg class="i i-users" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#users"></use></svg>۲ یا ۴ نفره</span></div>
+            <span class="tile-play"><svg class="i i-play" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#play"></use></svg></span>
+          </div>
+        </a>
+        <a href="../games/hokm.html" class="tile hokm" data-kind="ورق" data-game="hokm" data-name="حکم">
+          <div class="art"><img src="../assets/images/hokm.webp" class="" alt="" loading="lazy" draggable="false"></div>
+          <div class="tile-body">
+            <div><h3>حکم</h3><span><svg class="i i-users" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#users"></use></svg>۴ نفره</span></div>
+            <span class="tile-play"><svg class="i i-play" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#play"></use></svg></span>
+          </div>
+        </a>
+        <a href="../games/ludo.html" class="tile ludo" data-kind="رومیزی" data-game="ludo" data-name="منچ">
+          <div class="art"><img src="../assets/images/ludo.webp" class="" alt="" loading="lazy" draggable="false"></div>
+          <div class="tile-body">
+            <div><h3>منچ</h3><span><svg class="i i-users" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#users"></use></svg>۲ یا ۴ نفره</span></div>
+            <span class="tile-play"><svg class="i i-play" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#play"></use></svg></span>
+          </div>
+        </a>
+      </div>
     </section>
   </main>
-  <footer>
-    <div class="wrap foot">
-      <a class="brand" href="../index.html" aria-label="آس و تاس، خانه"><img width="40" height="46" src="../assets/images/mark.svg" alt=""><span>آس و تاس</span></a>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="../index.html" aria-label="آس و تاس، خانه">
+          <svg aria-hidden="true" viewBox="0 0 56 54" width="51" height="49">
+            <g transform="rotate(-14 28 27)">
+              <rect x="15" y="13" width="36" height="36" rx="10" fill="#ffac12"/>
+              <rect x="10" y="6" width="38" height="38" rx="10" fill="#ffda37"/>
+              <path d="M18 10h15" stroke="#fff2ac" stroke-width="2.5" stroke-linecap="round"/>
+              <g fill="#421596"><circle cx="20" cy="16" r="3.35"/><circle cx="38" cy="16" r="3.35"/><circle cx="29" cy="25" r="3.35"/><circle cx="20" cy="34" r="3.35"/><circle cx="38" cy="34" r="3.35"/></g>
+            </g>
+          </svg><span>آس و تاس</span>
+        </a>
       <nav aria-label="پیوندهای پایین صفحه">
         <a href="../games.html">بازی‌ها</a>
         <a href="../guide.html">راهنمای بازی</a>
-        <a href="../faq.html">سؤالات متداول</a>
-        <a href="../download.html">دریافت برنامه</a>
+        <a href="../faq.html">سوالات متداول</a>
+        <a href="../download.html">دانلود برنامه</a>
       </nav>
-      <small>© باشگاه بازی آس و تاس</small>
+      <small>© آس و تاس</small>
     </div>
   </footer>
-  <div role="status" class="toast"></div>
 </body>
 </html>
