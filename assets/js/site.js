@@ -4,15 +4,6 @@ const one = selector => document.querySelector(selector);
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 
 function setupNavigation() {
-  const header = one('.bar');
-  // CSS keeps the header pinned. Only change its surface when content passes underneath.
-  function updateHeader() {
-    header.classList.toggle('scrolled', window.scrollY > 8);
-  }
-  updateHeader();
-  window.addEventListener('scroll', updateHeader, { passive: true });
-  window.addEventListener('pageshow', updateHeader);
-
   const button = one('.menu-toggle');
   const menu = one('#menu');
   const compact = matchMedia('(max-width: 760px)');
@@ -33,12 +24,12 @@ function setupNavigation() {
   compact.addEventListener('change', resize);
   button.addEventListener('click', () => {
     setOpen(menu.hidden);
-    if (!menu.hidden) menu.querySelector('a').focus({preventScroll: true});
+    if (!menu.hidden) menu.querySelector('a').focus();
   });
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && compact.matches && !menu.hidden) {
       setOpen(false);
-      button.focus({preventScroll: true});
+      button.focus();
     }
   });
   document.addEventListener('click', event => {
