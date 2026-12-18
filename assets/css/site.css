@@ -78,16 +78,24 @@
   line-height: 1.85;
   background: var(--ground);
   color: var(--ink);
-  scroll-padding-top: 30px;
+  --bar-height: 83px;
+  scroll-padding-top: calc(var(--bar-height) + 20px);
   -webkit-tap-highlight-color: transparent;
   -webkit-text-size-adjust: 100%;
 }
 *, *::before, *::after { box-sizing: border-box }
 body, h1, h2, h3, p, ol { margin: 0 }
 body { min-height: 100vh; display: flex; flex-direction: column; isolation: isolate }
-main { flex: 1; overflow: clip }
-body:not(.home,.download) main {
-  background: radial-gradient(ellipse 80% 460px at 65% 0%, rgba(255,255,255,.62), transparent);
+/* Diffuse color along the page edges, keeping the reading area light. */
+main {
+  flex: 1; overflow: clip;
+  background:
+    radial-gradient(ellipse 56% 510px at 3% 0%, #ACCAFF9C, transparent),
+    radial-gradient(ellipse 42% 460px at 97% 0%, #FFDDAFAD, transparent),
+    radial-gradient(ellipse 50% 500px at 14% 53%, #B2EEE280, transparent),
+    radial-gradient(ellipse 50% 550px at 100% 56%, #C1B3FF75, transparent),
+    radial-gradient(ellipse 58% 420px at 4% 100%, #FFD7C290, transparent),
+    linear-gradient(165deg,#F4F6FF,#FCF9F1 42%,#F5F3FF 80%,var(--ground));
 }
 [hidden] { display: none !important }
 ::selection { background: var(--acc-deep); color: white }
@@ -120,7 +128,7 @@ p { color: var(--ink-muted); font-size: 17px; text-wrap: pretty }
 }
 .primary {
   position: relative; overflow: hidden; color: var(--acc-ink); font-weight: 800;
-  background: var(--acc);
+  background: linear-gradient(112deg,#2658C7,var(--acc) 52%,#534CE6);
   border-color: var(--sky); box-shadow: inset 0 -2px 0 #1F55C440,0 6px 16px -6px #2F6FEB63;
 }
 .primary::after {
@@ -143,9 +151,25 @@ p { color: var(--ink-muted); font-size: 17px; text-wrap: pretty }
 .text-link:hover .i-arrow { transform: translateX(-4px) }
 
 /* Navigation */
-.bar { position: relative; z-index: 5; background: var(--ground); border-bottom: 1px solid var(--line) }
+.bar {
+  position: sticky; top: 0; z-index: 5; flex: none;
+  background: linear-gradient(100deg,#E0EAFF,#FAF7FF 55%,#FFF1DD);
+  border-bottom: 1px solid #FFFFFF94;
+  transition: box-shadow .24s, background-color .24s, border-color .24s;
+}
+.bar.scrolled {
+  background: #FFFEFCF5; border-color: #222E5517;
+  box-shadow: 0 5px 24px #1A286515;
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .bar.scrolled {
+    background: #FFFEFCD9;
+    -webkit-backdrop-filter: saturate(150%) blur(18px);
+    backdrop-filter: saturate(150%) blur(18px);
+  }
+}
 .bar-inner, .foot { justify-content: space-between; gap: 22px }
-.bar-inner { min-height: 83px }
+.bar-inner { min-height: var(--bar-height) }
 .brand { gap: 10px; font-size: 33px; white-space: nowrap; line-height: 1 }
 .brand img { width: 39px; height: auto }
 .brand span { padding-top: .09em }
@@ -162,10 +186,19 @@ nav a:hover, nav a[aria-current], .saved-link:hover { color: var(--acc-deep) }
 .menu-toggle[aria-expanded=false] .i-close, .menu-toggle[aria-expanded=true] .i-menu { display: none }
 
 /* The table */
-.hero::after { content: ''; position: absolute; inset: auto 0 0; height: 14%; background: linear-gradient(transparent,var(--ground)); pointer-events: none }
-.hero {
-  position: relative; isolation: isolate;
-  background: radial-gradient(ellipse 51% 76% at 27% 50%, #FFF 0%, transparent 100%), var(--ground);
+/* Blue and violet behind the deck, warm light behind the club name. */
+.hero { position: relative; isolation: isolate }
+.hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  -webkit-mask-image: linear-gradient(#000 70%,transparent);
+  mask-image: linear-gradient(#000 70%,transparent);
+  background:
+    radial-gradient(ellipse 42% 33% at 34% 67%,#4C8DFF52,transparent),
+    radial-gradient(ellipse 42% 79% at 19% 37%, #678EFFBA, transparent),
+    radial-gradient(ellipse 34% 62% at 42% 49%, #B393FFAD, transparent),
+    radial-gradient(ellipse 44% 69% at 0% 55%, #5CE0DDCC, transparent),
+    radial-gradient(ellipse 38% 67% at 72% 2%, #FFABB56E, transparent),
+    radial-gradient(ellipse 44% 77% at 102% 23%, #FFCF7880, transparent);
 }
 .stage {
   position: relative; display: flex; align-items: center;
@@ -180,6 +213,14 @@ nav a:hover, nav a[aria-current], .saved-link:hover { color: var(--acc-deep) }
   font-size: min(7.82vw,109px); padding: 0 .055em; margin-inline: -.055em;
 }
 .home .hero-copy h1 { white-space: nowrap; line-height: 1.29 }
+@supports (background-clip: text) {
+  .home .hero-copy h1 {
+    background: linear-gradient(105deg,#2F6FEB 0%,#453FCE 41%,#202042 64%,#17161D);
+    background-clip: text; color: transparent;
+  }
+  .home .hero-copy h1::selection { color: white }
+}
+@media (forced-colors:active) { .home .hero-copy h1 { color: CanvasText } }
 .download h1, .game-copy h1 { font-size: clamp(42px,4.85vw,71px) }
 .hero-copy p, .game-copy p { font-size: clamp(17px,1.42vw,21px); line-height: 1.92; color: var(--copy); max-width: 25em }
 .lucky:disabled { cursor: not-allowed; opacity: .5 }
@@ -191,6 +232,12 @@ nav a:hover, nav a[aria-current], .saved-link:hover { color: var(--acc-deep) }
   mask-image: var(--soft),linear-gradient(transparent,#000 13%,#000 88%,transparent);
   mask-composite: intersect; -webkit-mask-composite: source-in; overflow: hidden;
 }
+/* Fine rings trace the sweep of the hand behind the transparent 3D render. */
+.hero-art::before, .hero-art::after {
+  content: ""; position: absolute; z-index: -1; inset: 12% 4%;
+  border: 1px solid #FFFFFF80; border-radius: 50%; transform: rotate(-14deg);
+}
+.hero-art::after { inset: 8% 2%; border-color: #FFFFFF50 }
 .tabletop { width: 100%; height: auto }
 .gleam, .dust { position: absolute; inset: 0 }
 .gleam {
@@ -199,12 +246,19 @@ nav a:hover, nav a[aria-current], .saved-link:hover { color: var(--acc-deep) }
 }
 .dust i {
   position: absolute; width: var(--size); aspect-ratio: 1; border-radius: 50%;
-  background: #2F6FEB52;
+  background: white; box-shadow: 0 0 7px #FFFFFFBD;
   animation: drift var(--time) ease-in-out var(--delay) infinite;
 }
 
 /* Game gallery */
-.shelf { position: relative; padding-top: clamp(18px,1.7vw,30px) }
+.shelf::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  inset: -115px calc(50% - 50vw) -100px;
+  background:
+    radial-gradient(ellipse 55% 48% at 0% 47%, #83E8D850, transparent),
+    radial-gradient(ellipse 50% 50% at 100% 50%, #AE9CFF47, transparent);
+}
+.shelf { position: relative; isolation: isolate; padding-top: clamp(18px,1.7vw,30px) }
 .section-bar { justify-content: space-between; gap: 12px; margin-bottom: 24px }
 .heading { display: flex; gap: 16px; align-items: center }
 .heading::before {
@@ -258,14 +312,14 @@ nav a:hover, nav a[aria-current], .saved-link:hover { color: var(--acc-deep) }
 .mode a { margin-top: auto }
 .promo {
   padding: 35px clamp(25px,3.6vw,60px); border-radius: 21px; border: 1px solid var(--rim);
-  background: var(--surface); box-shadow: var(--depth-sm);
+  background: linear-gradient(108deg,#D0E4FF,#EEE8FF 50%,#FFF1DE); box-shadow: var(--depth-sm);
   display: flex; align-items: center; gap: 24px; margin-bottom: clamp(64px,7vw,100px);
 }
 .promo-symbol { display: grid; flex: none; place-items: center; width: 68px; height: 68px; border-radius: 50%; color: var(--acc); background: var(--acc-tint) }
 .promo-symbol .i { width: 34px; height: 34px }
 .promo .btn { margin-inline-start: auto }
 .promo p { margin-top: 4px; font-size: 16px }
-footer { border-top: 1px solid var(--line); background: var(--ground-deep) }
+footer { border-top: 1px solid #2F6FEB14; background: linear-gradient(110deg,#DFE9FF,#ECE6FA,#FFF0DA) }
 .foot { padding-block: 40px }
 .foot .brand { font-size: 27px }
 .foot .brand img { width: 30px }
@@ -497,7 +551,7 @@ summary:hover, details[open] summary { color: var(--acc-deep) }
 
 @media (max-width:1120px) {
   :root { --gutter: 4.6vw; --gap: 16px }
-  .bar-inner { min-height: 75px }
+  :root { --bar-height: 75px }
   .brand { font-size: 29px; gap: 7px }
   .brand img { width: 35px }
   .account { gap: 10px }
@@ -549,7 +603,8 @@ summary:hover, details[open] summary { color: var(--acc-deep) }
 }
 @media (max-width:760px) {
   :root { --gutter: clamp(17px,5.1vw,35px); --gap: 14px }
-  .bar-inner { min-height: 67px; flex-wrap: wrap; gap: 6px }
+  :root { --bar-height: 67px }
+  .bar-inner { flex-wrap: wrap; gap: 6px }
   .bar-inner.enhanced { flex-wrap: nowrap }
   .bar .brand { font-size: 25px }
   .bar .brand img { width: 30px }
@@ -558,7 +613,10 @@ summary:hover, details[open] summary { color: var(--acc-deep) }
   }
   .bar .enhanced nav {
     position: absolute; top: calc(100% + 1px); inset-inline: 0; padding: 9px var(--gutter) 17px;
-    display: grid; gap: 0; background: var(--surface); border-bottom: 1px solid var(--line); box-shadow: 0 20px 30px #17161D1C;
+    max-height: calc(100vh - var(--bar-height) - 1px);
+    max-height: calc(100dvh - var(--bar-height) - 1px);
+    overflow-y: auto; overscroll-behavior: contain;
+    display: grid; justify-content: stretch; gap: 0; background: var(--surface); border-bottom: 1px solid var(--line); box-shadow: 0 20px 30px #17161D1C;
     animation: enter .25s var(--ease);
   }
   .bar .enhanced nav a { font-size: 16px; min-height: 48px; padding-inline: 0 }
@@ -569,8 +627,13 @@ summary:hover, details[open] summary { color: var(--acc-deep) }
   .menu-toggle { margin-left: -6px }
   .saved-link .i { width: 20px }
   .stage { flex-direction: column; padding: 0 0 40px }
-  .hero {
-    background: radial-gradient(ellipse 76% 50% at 50% 24%, #FFF 0%, transparent 100%), var(--ground);
+  .hero::before {
+    background:
+      radial-gradient(ellipse 62% 19% at 46% 30%,#4C8DFF66,transparent),
+      radial-gradient(ellipse 69% 35% at 25% 15%, #729DFFDC, transparent),
+      radial-gradient(ellipse 66% 33% at 80% 20%, #A888FFBC, transparent),
+      radial-gradient(ellipse 60% 38% at 0% 34%, #5CE0DD99, transparent),
+      radial-gradient(ellipse 70% 44% at 100% 50%, #FFB6A67D, transparent);
   }
   .hero-art {
     position: relative; left: auto; top: auto; transform: none;
