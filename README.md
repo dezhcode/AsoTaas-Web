@@ -15,7 +15,7 @@ From the repository root, run `python3 -m http.server 8000` and open [the home p
 ## Pages
 
 - [Home](index.html) introduces the club, the games and play modes.
-- [Games](games.html) includes search, category filters and a random pick from the matching games. Each game has a standalone page in [games/](games/).
+- [Games](games.html) supports Persian search, category and player-count filters, saved games and a random pick from the matching results. Bookmarks live in this browser’s local storage and are never sent to the club server. Each game has a standalone page in [games/](games/).
 - [Guide](guide.html), [FAQ](faq.html) and [Download](download.html) cover onboarding, inviting friends and getting the Android app.
 
 The HTML contains the page content and links. Styles live in [site.css](assets/css/site.css) and interactions in [site.js](assets/js/site.js). Game rules remain readable when JavaScript is disabled. Serve the root and its subdirectories together. All internal links are relative.
@@ -26,7 +26,9 @@ Login, accounts and gameplay run on the club server. The landing page never coll
 
 ## Assets
 
-Tasi and the app icon are AsoTaas brand assets. The game illustrations are locally rendered WebP files. The Ludo board comes from the previous landing page.
+All eight animated previews use artwork from AsoTaas GameClub. The billiard table, balls, cue, football pitch, discs, football and Snakes and Ladders board are the original game WebP assets. Other preview elements use the game’s card, board, paper and piece graphics rendered as HTML and SVG. Only the presentation is included here. [Preview styles](assets/css/previews.css) control the layout and movement.
+
+The hero is a new 3D render based on the in-game Café Night Hokm deck, the original suit outlines and the Ludo dice. The site mark combines the same spade and five pips. These are promotional compositions. The game detail pages offer a pause control. Reduced-motion preferences disable animations.
 
 ### Typefaces
 

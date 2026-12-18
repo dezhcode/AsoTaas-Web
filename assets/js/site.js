@@ -42,22 +42,135 @@ function setupNavigation() {
 }
 
 function setupHero(hero) {
-  const poster = hero.querySelector('.poster');
-  const pointer = matchMedia('(hover: hover) and (pointer: fine)');
+  const art = hero.querySelector('.hero-art');
+  const dust = art.querySelector('.dust');
+  const pointer = matchMedia('(hover:hover) and (pointer:fine)');
   let frame;
-  function shift(x, y) {
+
+  function light(event) {
+    if (motion.matches || !pointer.matches) return;
     cancelAnimationFrame(frame);
     frame = requestAnimationFrame(() => {
-      poster.style.setProperty('--mx', x + 'px');
-      poster.style.setProperty('--my', y + 'px');
+      const rect = art.getBoundingClientRect();
+      art.style.setProperty('--gx', (40 + 32 * (event.clientX - rect.left) / rect.width) + '%');
+      art.style.setProperty('--gy', (10 + 27 * (event.clientY - rect.top) / rect.height) + '%');
     });
   }
-  hero.addEventListener('pointermove', event => {
-    if (!pointer.matches || motion.matches) return;
-    const area = hero.getBoundingClientRect();
-    shift((event.clientX / area.width - .5) * 22, ((event.clientY - area.top) / area.height - .5) * 16);
+
+  function ambience() {
+    dust.replaceChildren();
+    if (motion.matches) return;
+    for (let i = 0; i < 26; i++) {
+      const mote = document.createElement('i');
+      mote.style.left = (9 + Math.random() * 82) + '%';
+      mote.style.top = (18 + Math.random() * 79) + '%';
+      mote.style.setProperty('--time', (6 + Math.random() * 6) + 's');
+      mote.style.setProperty('--delay', -Math.random() * 12 + 's');
+      mote.style.setProperty('--size', (1 + Math.random() * 1.8) + 'px');
+      dust.append(mote);
+    }
+  }
+  motion.addEventListener('change', ambience);
+  ambience();
+  hero.addEventListener('pointermove', light);
+  hero.addEventListener('pointerleave', () => {
+    art.style.removeProperty('--gx');
+    art.style.removeProperty('--gy');
   });
-  hero.addEventListener('pointerleave', () => shift(0, 0));
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      for (const move of art.getAnimations({subtree: true})) {
+        if (move.effect.getTiming().iterations === Infinity) {
+          if (entry.isIntersecting) move.play();
+          else move.pause();
+        }
+      }
+    }).observe(hero);
+  }
+}
+
+function setupShowcase(showcase) {
+  const button = showcase.querySelector('.toggle-preview');
+  let paused = false;
+  let visible = true;
+  function update() {
+    const playing = !motion.matches && !paused;
+    button.hidden = motion.matches;
+    button.classList.toggle('paused', !playing);
+    button.setAttribute('aria-label', playing ? 'توقف پیش‌نمایش' : 'پخش پیش‌نمایش');
+    showcase.classList.toggle('is-playing', playing && visible && !document.hidden);
+  }
+  button.addEventListener('click', () => {
+    paused = !paused;
+    update();
+  });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      update();
+    }).observe(showcase);
+  }
+  motion.addEventListener('change', update);
+  document.addEventListener('visibilitychange', update);
+  update();
+}
+
+const savedKey = 'asotaas.saved.v1';
+let saved = new Set();
+let inMemory = false;
+let notifyTimer;
+function notify(message) {
+  const toast = one('.toast');
+  clearTimeout(notifyTimer);
+  toast.textContent = message;
+  notifyTimer = setTimeout(() => { toast.textContent = ''; }, 2500);
+}
+
+function setupBookmarks() {
+  const buttons = document.querySelectorAll('[data-save]');
+  const shortcut = one('.saved-link');
+  shortcut.hidden = false;
+
+  function sync() {
+    shortcut.classList.toggle('has-saved', saved.size > 0);
+    for (const button of buttons) {
+      const marked = saved.has(button.dataset.save);
+      button.hidden = false;
+      button.setAttribute('aria-pressed', String(marked));
+      button.title = marked ? 'حذف از نشان‌شده‌ها' : 'افزودن به نشان‌شده‌ها';
+      button.setAttribute('aria-label', marked
+        ? 'حذف ' + button.dataset.label + ' از نشان‌شده‌ها'
+        : 'نشان کردن ' + button.dataset.label);
+    }
+    document.dispatchEvent(new Event('bookmarkschange'));
+  }
+  function read() {
+    if (!inMemory) {
+      try {
+        const data = JSON.parse(localStorage.getItem(savedKey) || '[]');
+        saved = new Set(Array.isArray(data) ? data : []);
+      } catch { inMemory = true; }
+    }
+    sync();
+  }
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      const key = button.dataset.save;
+      if (saved.has(key)) saved.delete(key);
+      else saved.add(key);
+      try {
+        localStorage.setItem(savedKey, JSON.stringify([...saved]));
+      } catch { inMemory = true; }
+      sync();
+      const message = saved.has(key) ? ' به نشان‌شده‌ها اضافه شد.' : ' از نشان‌شده‌ها حذف شد.';
+      notify(inMemory ? 'ذخیره‌سازی مرورگر غیرفعال است. تغییر فقط در همین صفحه می‌ماند.' : button.dataset.label + message);
+    });
+  }
+  window.addEventListener('pageshow', read);
+  window.addEventListener('storage', event => {
+    if (event.key === savedKey || event.key === null) read();
+  });
+  read();
 }
 
 function setupShelf(shelf) {
@@ -96,13 +209,14 @@ function setupDirectory(directory) {
   const filters = directory.querySelector('.filters');
   const chips = filters.querySelectorAll('[data-filter]');
   const search = filters.querySelector('input');
+  const people = filters.querySelector('select');
   const tiles = [...directory.querySelectorAll('.tile')];
   const random = directory.querySelector('.lucky');
   const empty = directory.querySelector('.empty');
   const count = directory.querySelector('#count');
   const dialog = one('#pick');
   const numbers = new Intl.NumberFormat('fa-IR');
-  let category = '';
+  let category = new URLSearchParams(location.search).get('saved') === '1' ? 'saved' : '';
   let matches = [];
   let previous;
 
@@ -112,13 +226,31 @@ function setupDirectory(directory) {
       chip.setAttribute('aria-pressed', String(chip.dataset.filter === category));
     }
     matches = tiles.filter(tile => {
-      tile.hidden = (category && tile.dataset.kind !== category) ||
-        !normalizeName(tile.dataset.name + ' ' + tile.dataset.game).includes(query);
+      const {game, name, seats, kind} = tile.dataset;
+      const inCategory = category === 'saved' ? saved.has(game) : (!category || category === kind);
+      tile.hidden = !inCategory || (people.value && !seats.split(' ').includes(people.value)) ||
+        !normalizeName(name + ' ' + game).includes(query);
       return !tile.hidden;
     });
     count.textContent = numbers.format(matches.length) + ' بازی';
     empty.hidden = matches.length !== 0;
-    random.hidden = matches.length === 0 || !dialog.showModal;
+    const noSaves = category === 'saved' && !tiles.some(tile => saved.has(tile.dataset.game));
+    empty.querySelector('h2').textContent = noSaves ? 'هنوز بازی‌ای نشان نکرده‌اید' : 'بازی پیدا نشد';
+    empty.querySelector('p').textContent = noSaves
+      ? 'روی نشان گوشهٔ هر بازی بزنید تا در این فهرست ذخیره شود.'
+      : 'نام بازی، دسته‌بندی یا تعداد نفرات را تغییر دهید.';
+    random.disabled = matches.length === 0;
+    random.hidden = !dialog.showModal;
+    if (!matches.length && dialog.open) dialog.close();
+  }
+
+  function select(value) {
+    category = value;
+    const url = new URL(location.href);
+    if (category === 'saved') url.searchParams.set('saved','1');
+    else url.searchParams.delete('saved');
+    if (url.href !== location.href) history.replaceState(null, '', url);
+    update();
   }
 
   function pick() {
@@ -126,25 +258,22 @@ function setupDirectory(directory) {
     const game = options[Math.floor(Math.random() * options.length)];
     if (!game) return;
     previous = game;
-    const image = game.querySelector('img').cloneNode();
-    image.loading = 'eager';
-    dialog.querySelector('.pick-art').replaceChildren(image);
+    const scene = game.querySelector('.scene').cloneNode(true);
+    scene.querySelectorAll('img').forEach(image => { image.loading = 'eager'; });
+    dialog.querySelector('.pick-art').replaceChildren(scene);
     dialog.querySelector('h2').textContent = game.dataset.name;
-    dialog.querySelector('.pick-result span').textContent = game.querySelector('.tile-body div span').textContent;
-    dialog.querySelector('a').href = game.href;
+    dialog.querySelector('.pick-result span').textContent = game.querySelector('.player-count').textContent;
+    dialog.querySelector('a').href = game.querySelector('.tile-link').href;
     dialog.querySelector('#reroll').hidden = matches.length < 2;
   }
 
-  for (const chip of chips) {
-    chip.addEventListener('click', () => {
-      category = chip.dataset.filter;
-      update();
-    });
-  }
+  for (const chip of chips) chip.addEventListener('click', () => select(chip.dataset.filter));
   search.addEventListener('input', update);
+  people.addEventListener('change', update);
+  document.addEventListener('bookmarkschange', update);
   empty.querySelector('button').addEventListener('click', () => {
-    category = search.value = '';
-    update();
+    people.value = search.value = '';
+    select('');
     search.focus();
   });
   random.addEventListener('click', () => {
@@ -159,9 +288,15 @@ function setupDirectory(directory) {
     if (event.clientX < box.left || event.clientX > box.right ||
         event.clientY < box.top || event.clientY > box.bottom) dialog.close();
   });
-  filters.hidden = directory.querySelector('.results').hidden = false;
+  filters.hidden = false;
   window.addEventListener('pageshow', update);
   update();
+  if (category === 'saved') {
+    const chip = filters.querySelector('[data-filter="saved"]');
+    if (chip.offsetParent && chip.getBoundingClientRect().left < 0) {
+      chip.parentElement.scrollLeft = -chip.parentElement.scrollWidth;
+    }
+  }
 }
 
 function setupShare(button) {
@@ -190,7 +325,20 @@ function setupShare(button) {
 }
 
 setupNavigation();
+setupBookmarks();
 if (one('.hero')) setupHero(one('.hero'));
 if (one('#rack')) setupShelf(one('#rack'));
 if (one('.catalogue')) setupDirectory(one('.catalogue'));
 if (one('.share')) setupShare(one('.share'));
+if (one('.showcase')) setupShowcase(one('.showcase'));
+
+if ('IntersectionObserver' in window && !motion.matches) {
+  const reveal = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('appeared');
+      reveal.unobserve(entry.target);
+    }
+  }, {threshold: .07});
+  for (const section of document.querySelectorAll('.reveal')) reveal.observe(section);
+}

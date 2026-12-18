@@ -3,97 +3,70 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#4614ac">
-  <title>راهنمای بازی و ساخت اتاق | آس و تاس</title>
+  <meta name="theme-color" content="#081714">
+  <title>راهنمای شروع بازی و ساخت اتاق | آس و تاس</title>
   <meta name="description" content="روش ورود به آس و تاس، ساخت اتاق خصوصی، دعوت از دوستان و تفاوت بازی دوستانه با رقابت رتبه‌ای.">
-  <meta property="og:title" content="راهنمای بازی و ساخت اتاق | آس و تاس">
+  <meta property="og:title" content="راهنمای شروع بازی و ساخت اتاق | آس و تاس">
   <meta property="og:description" content="روش ورود به آس و تاس، ساخت اتاق خصوصی، دعوت از دوستان و تفاوت بازی دوستانه با رقابت رتبه‌ای.">
   <meta property="og:locale" content="fa_IR">
   <meta property="og:type" content="website">
-  <link rel="icon" type="image/png" href="assets/images/icon.png">
+  <link rel="icon" type="image/svg+xml" href="assets/images/mark.svg">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/Rokh-Black.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/Peyda-400.woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/site.css">
   <script defer src="assets/js/site.js"></script>
 </head>
-<body class="">
+<body class="info">
   <a href="#main" class="skip">رفتن به محتوای اصلی</a>
   <header class="bar">
-      <div class="wrap bar-inner">
-        <a class="brand" href="index.html" aria-label="آس و تاس، خانه">
-          <svg aria-hidden="true" viewBox="0 0 56 54" width="51" height="49">
-            <g transform="rotate(-14 28 27)">
-              <rect x="15" y="13" width="36" height="36" rx="10" fill="#ffac12"/>
-              <rect x="10" y="6" width="38" height="38" rx="10" fill="#ffda37"/>
-              <path d="M18 10h15" stroke="#fff2ac" stroke-width="2.5" stroke-linecap="round"/>
-              <g fill="#421596"><circle cx="20" cy="16" r="3.35"/><circle cx="38" cy="16" r="3.35"/><circle cx="29" cy="25" r="3.35"/><circle cx="20" cy="34" r="3.35"/><circle cx="38" cy="34" r="3.35"/></g>
-            </g>
-          </svg><span>آس و تاس</span>
-        </a>
-        <nav id="menu" aria-label="منوی اصلی">
+    <div class="wrap bar-inner">
+      <a class="brand" href="index.html" aria-label="آس و تاس، خانه"><img width="40" height="46" src="assets/images/mark.svg" alt=""><span>آس و تاس</span></a>
+      <nav id="menu" aria-label="منوی اصلی">
           <a href="index.html">خانه</a>
           <a href="games.html">بازی‌ها</a>
           <a href="guide.html" aria-current="page">راهنمای بازی</a>
-          <a href="faq.html">سوالات متداول</a>
-        </nav>
-        <a class="btn login" href="https://asotaasgo.com/gameclub-preview/game.php/login"><svg class="i i-user" aria-hidden="true" focusable="false"><use href="assets/icons.svg#user"></use></svg>ورود به باشگاه</a>
-        <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="menu" aria-label="منو" hidden><svg class="i i-menu" aria-hidden="true" focusable="false"><use href="assets/icons.svg#menu"></use></svg><svg class="i i-close" aria-hidden="true" focusable="false"><use href="assets/icons.svg#close"></use></svg></button>
+          <a href="faq.html">سؤالات متداول</a>
+      </nav>
+      <div class="account">
+        <a hidden class="saved-link" href="games.html?saved=1" aria-label="بازی‌های نشان‌شده" title="بازی‌های نشان‌شده"><svg class="i i-bookmark" aria-hidden="true" focusable="false"><use href="assets/icons.svg#bookmark"></use></svg></a>
+        <a class="btn login" href="https://asotaasgo.com/gameclub-preview/game.php/login" aria-label="ورود به باشگاه"><svg class="i i-user" aria-hidden="true" focusable="false"><use href="assets/icons.svg#user"></use></svg><span>ورود<span class="extended"> به باشگاه</span></span></a>
       </div>
-    </header>
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="menu" aria-label="منو" hidden><svg class="i i-menu" aria-hidden="true" focusable="false"><use href="assets/icons.svg#menu"></use></svg><svg class="i i-close" aria-hidden="true" focusable="false"><use href="assets/icons.svg#close"></use></svg></button>
+    </div>
+  </header>
   <main id="main">
-    <section class="intro purple">
-      <div class="wrap">
-        <div class="sparks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <h1>راهنمای شروع بازی</h1>
-        <p>از ورود به باشگاه تا اولین دست بازی با دوستات.</p>
-      </div>
-      <svg class="wave" aria-hidden="true" viewBox="0 0 1440 75" preserveAspectRatio="none">
-      <path fill="currentColor" d="M0 13C230 83 473 79 710 47S1175 -4 1440 34V75H0Z"/>
-    </svg>
-    </section>
-    <div class="wrap reading guide">
+    <header class="wrap intro"><h1>راهنمای بازی</h1><p>از ورود به باشگاه تا ساخت میز و شروع رقابت با دوستان.</p></header>
+    <div class="wrap reading">
       <section>
-        <h2 class="section-title">چطور <em>شروع کنم؟</em></h2>
-        <ol class="steps">
-        <li><h3>وارد باشگاه شو</h3><p>برای نسخهٔ وب «ورود به باشگاه» رو بزن. توی برنامهٔ اندروید می‌تونی با حساب مهمان شروع کنی و بعد از بخش پروفایل، ایمیل یا تلگرامت رو به حساب وصل کنی.</p></li>
-        <li><h3>بازی و حالتش رو انتخاب کن</h3><p>از بخش بازی‌ها یه بازی انتخاب کن. اگه تازه شروع کردی، حالت دوستانه رو امتحان کن. اگه می‌خوای برای جام رقابت کنی، سراغ بازی‌های رتبه‌ای برو.</p></li>
-        <li><h3>هم‌بازی پیدا کن</h3><p>توی صف آنلاین منتظر حریف بمون یا یه میز خصوصی بساز و لینکش رو بفرست. توی میزهای دوستانهٔ دارای ربات می‌تونی جای خالی رو با ربات پر کنی.</p></li>
-      </ol>
-        <a class="btn solid" href="games.html"><svg class="i i-gamepad" aria-hidden="true" focusable="false"><use href="assets/icons.svg#gamepad"></use></svg>دیدن بازی‌ها</a>
+        <h2 class="heading">شروع در سه گام</h2>
+        <ol class="steps"><li><h3>وارد باشگاه شوید</h3><p>برای بازی با مرورگر «ورود به باشگاه» را بزنید. در برنامهٔ اندروید می‌توانید با حساب مهمان شروع کنید و بعد از بخش پروفایل، ایمیل یا تلگرام خود را به حساب وصل کنید.</p></li><li><h3>یک بازی انتخاب کنید</h3><p>صفحهٔ هر بازی تعداد بازیکنان، قوانین و یک پیش‌نمایش کوتاه را نشان می‌دهد. «ورود به بازی» شما را به بخش همان بازی در باشگاه می‌برد.</p></li><li><h3>هم‌بازی پیدا کنید</h3><p>برای بازی با حریف آنلاین در صف بمانید یا یک میز خصوصی بسازید. در بعضی میزهای دوستانه می‌توانید صندلی‌های خالی را به ربات بسپارید.</p></li></ol>
+        <a class="btn primary" href="games.html"><svg class="i i-gamepad" aria-hidden="true" focusable="false"><use href="assets/icons.svg#gamepad"></use></svg>انتخاب بازی</a>
       </section>
       <section id="friends">
-        <h2 class="section-title">چطور با <em>دوستام</em> بازی کنم؟</h2>
-        <p>توی برنامه، «اتاق» رو باز کن. بازی، تعداد نفرات و تنظیمات میز رو مشخص کن و اتاق رو بساز. لینک دعوت یا کد شش‌حرفی رو برای دوستات بفرست.</p>
-        <p>اگه کد داری، توی بخش اتاق «ورود با کد» رو انتخاب کن. وقتی نشستی «آماده‌ام» رو بزن. بعد از آماده شدن تعداد کافی بازیکن، میزبان می‌تونه بازی رو شروع کنه.</p>
-        <aside class="tip"><svg class="i i-bulb" aria-hidden="true" focusable="false"><use href="assets/icons.svg#bulb"></use></svg><p>برای اسم‌فامیل و لشگر کاغذی می‌تونی توی گروه تلگرامی که ربات آس و تاس عضوشه هم میز بسازی. دستور <bdi dir="ltr">/esmfamil</bdi> یا <bdi dir="ltr">/lashgar</bdi> رو بفرست.</p></aside>
+        <h2 class="heading">ساخت اتاق و دعوت از دوستان</h2>
+        <p>در باشگاه، بخش «اتاق» را باز کنید. بازی، تعداد نفرات و تنظیمات میز را مشخص کنید و اتاق را بسازید. لینک دعوت یا کد شش‌حرفی را برای دوستانتان بفرستید.</p>
+        <p>اگر کد دعوت دارید، «ورود با کد» را بزنید. بعد از نشستن پشت میز، «آماده‌ام» را انتخاب کنید. وقتی تعداد کافی بازیکن آماده شدند، میزبان می‌تواند بازی را شروع کند.</p>
+        <aside class="tip"><svg class="i i-bulb" aria-hidden="true" focusable="false"><use href="assets/icons.svg#bulb"></use></svg><p>برای اسم‌فامیل و لشگر کاغذی می‌توانید در گروه تلگرامی که ربات آس و تاس عضو آن است هم میز بسازید. دستور <bdi dir="ltr">/esmfamil</bdi> یا <bdi dir="ltr">/lashgar</bdi> را بفرستید.</p></aside>
       </section>
-      <section>
-        <h2 class="section-title">دوستانه یا <em>رتبه‌ای؟</em></h2>
-        <p>توی بازی دوستانه بدون تغییر جام و سکه تمرین می‌کنی. بازی رتبه‌ای ورودی نداره و حریفت همیشه یه بازیکن واقعیه. برد برات جام و سکه داره و با باخت از جام‌هات کم می‌شه. جام‌های هر بازی جدا حساب می‌شن.</p>
-        <a class="btn soft" href="faq.html"><svg class="i i-message" aria-hidden="true" focusable="false"><use href="assets/icons.svg#message"></use></svg>سوالات متداول</a>
+      <section id="ranked">
+        <h2 class="heading">بازی دوستانه و رقابت رتبه‌ای</h2>
+        <p>در بازی دوستانه بدون تغییر جام و سکه تمرین می‌کنید. رقابت رتبه‌ای ورودی ندارد و حریف شما همیشه یک بازیکن واقعی است. با برد، جام و سکه می‌گیرید و با باخت یا ترک بازی، جام از دست می‌دهید. جام‌های هر بازی جداگانه محاسبه می‌شوند.</p>
+        <a class="btn secondary" href="https://asotaasgo.com/obour/gc/help.html"><svg class="i i-book" aria-hidden="true" focusable="false"><use href="assets/icons.svg#book"></use></svg>قوانین کامل باشگاه</a>
       </section>
     </div>
   </main>
-  <footer class="footer">
-    <div class="wrap footer-inner">
-      <a class="brand" href="index.html" aria-label="آس و تاس، خانه">
-          <svg aria-hidden="true" viewBox="0 0 56 54" width="51" height="49">
-            <g transform="rotate(-14 28 27)">
-              <rect x="15" y="13" width="36" height="36" rx="10" fill="#ffac12"/>
-              <rect x="10" y="6" width="38" height="38" rx="10" fill="#ffda37"/>
-              <path d="M18 10h15" stroke="#fff2ac" stroke-width="2.5" stroke-linecap="round"/>
-              <g fill="#421596"><circle cx="20" cy="16" r="3.35"/><circle cx="38" cy="16" r="3.35"/><circle cx="29" cy="25" r="3.35"/><circle cx="20" cy="34" r="3.35"/><circle cx="38" cy="34" r="3.35"/></g>
-            </g>
-          </svg><span>آس و تاس</span>
-        </a>
+  <footer>
+    <div class="wrap foot">
+      <a class="brand" href="index.html" aria-label="آس و تاس، خانه"><img width="40" height="46" src="assets/images/mark.svg" alt=""><span>آس و تاس</span></a>
       <nav aria-label="پیوندهای پایین صفحه">
         <a href="games.html">بازی‌ها</a>
         <a href="guide.html">راهنمای بازی</a>
-        <a href="faq.html">سوالات متداول</a>
-        <a href="download.html">دانلود برنامه</a>
+        <a href="faq.html">سؤالات متداول</a>
+        <a href="download.html">دریافت برنامه</a>
       </nav>
-      <small>© آس و تاس</small>
+      <small>© باشگاه بازی آس و تاس</small>
     </div>
   </footer>
+  <div role="status" class="toast"></div>
 </body>
 </html>
