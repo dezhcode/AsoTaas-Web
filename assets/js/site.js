@@ -60,7 +60,7 @@ function setupHero(hero) {
   function ambience() {
     dust.replaceChildren();
     if (motion.matches) return;
-    for (let i = 0; i < 26; i++) {
+    for (let i = 0; i < 15; i++) {
       const mote = document.createElement('i');
       mote.style.left = (9 + Math.random() * 82) + '%';
       mote.style.top = (18 + Math.random() * 79) + '%';
@@ -181,12 +181,14 @@ function setupShelf(shelf) {
   // Measure the cards, so RTL scroll offsets work at every breakpoint.
   function edges() {
     const area = shelf.getBoundingClientRect();
+    shelf.tabIndex = shelf.scrollWidth > shelf.clientWidth + 1 ? 0 : -1;
     prev.disabled = shelf.firstElementChild.getBoundingClientRect().right <= area.right + 2;
     next.disabled = shelf.lastElementChild.getBoundingClientRect().left >= area.left - 2;
   }
   function move(step) {
     const [first, second] = shelf.children;
     const gapAndWidth = first.getBoundingClientRect().left - second.getBoundingClientRect().left;
+    if (gapAndWidth < 1) return;
     const page = Math.max(1, Math.round(shelf.clientWidth / gapAndWidth));
     shelf.scrollBy({ left: -step * gapAndWidth * page, behavior: motion.matches ? 'instant' : 'smooth' });
   }
@@ -341,4 +343,12 @@ if ('IntersectionObserver' in window && !motion.matches) {
     }
   }, {threshold: .07});
   for (const section of document.querySelectorAll('.reveal')) reveal.observe(section);
+
+  // Run the short entrance when the piece comes into view. Keep idle motion off-screen paused.
+  const pieces = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      entry.target.classList.toggle('in-view', entry.isIntersecting);
+    }
+  }, {threshold: .12});
+  for (const tile of document.querySelectorAll('.tile')) pieces.observe(tile);
 }
