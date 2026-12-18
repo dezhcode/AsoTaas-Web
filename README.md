@@ -1,6 +1,12 @@
 # AsoTaas-Web
 
+**[مشاهده و تست سایت آس و تاس](https://dezhcode.github.io/AsoTaas-Web/)** · [فهرست بازی‌ها](https://dezhcode.github.io/AsoTaas-Web/games.html)
+
 Persian (RTL) landing site for the AsoTaas online game club. The site is static HTML, CSS and plain JavaScript. It has no package dependencies or build step.
+
+## GitHub Pages
+
+The live site is served from the root of the `gh-pages` branch with `.nojekyll`. To publish a new version, merge the tested website changes from `main` into `gh-pages` and check the [Pages deployment](https://github.com/dezhcode/AsoTaas-Web/actions).
 
 ## Run locally
 
