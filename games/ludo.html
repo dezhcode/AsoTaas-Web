@@ -3,126 +3,191 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#4614ac">
-  <title>منچ آنلاین | روش بازی و قوانین | آس و تاس</title>
-  <meta name="description" content="تاس بنداز، مهره‌های حریف رو بزن و زودتر از همه به خونه برس. آموزش منچ و ورود به میز بازی در آس و تاس.">
-  <meta property="og:title" content="منچ آنلاین | روش بازی و قوانین | آس و تاس">
-  <meta property="og:description" content="تاس بنداز، مهره‌های حریف رو بزن و زودتر از همه به خونه برس. آموزش منچ و ورود به میز بازی در آس و تاس.">
+  <meta name="theme-color" content="#081714">
+  <title>بازی منچ آنلاین | آس و تاس</title>
+  <meta name="description" content="راهنمای منچ ۲ یا ۴ نفره در باشگاه آس و تاس. مهره‌های خود را از خانهٔ شروع تا مرکز صفحه پیش ببرید و پیش از حریف به مقصد برسید.">
+  <meta property="og:title" content="بازی منچ آنلاین | آس و تاس">
+  <meta property="og:description" content="راهنمای منچ ۲ یا ۴ نفره در باشگاه آس و تاس. مهره‌های خود را از خانهٔ شروع تا مرکز صفحه پیش ببرید و پیش از حریف به مقصد برسید.">
   <meta property="og:locale" content="fa_IR">
   <meta property="og:type" content="website">
-  <link rel="icon" type="image/png" href="../assets/images/icon.png">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/mark.svg">
   <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/Rokh-Black.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/Peyda-400.woff2" crossorigin>
   <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/previews.css">
   <script defer src="../assets/js/site.js"></script>
 </head>
-<body class="game">
+<body class="single">
   <a href="#main" class="skip">رفتن به محتوای اصلی</a>
   <header class="bar">
-      <div class="wrap bar-inner">
-        <a class="brand" href="../index.html" aria-label="آس و تاس، خانه">
-          <svg aria-hidden="true" viewBox="0 0 56 54" width="51" height="49">
-            <g transform="rotate(-14 28 27)">
-              <rect x="15" y="13" width="36" height="36" rx="10" fill="#ffac12"/>
-              <rect x="10" y="6" width="38" height="38" rx="10" fill="#ffda37"/>
-              <path d="M18 10h15" stroke="#fff2ac" stroke-width="2.5" stroke-linecap="round"/>
-              <g fill="#421596"><circle cx="20" cy="16" r="3.35"/><circle cx="38" cy="16" r="3.35"/><circle cx="29" cy="25" r="3.35"/><circle cx="20" cy="34" r="3.35"/><circle cx="38" cy="34" r="3.35"/></g>
-            </g>
-          </svg><span>آس و تاس</span>
-        </a>
-        <nav id="menu" aria-label="منوی اصلی">
+    <div class="wrap bar-inner">
+      <a class="brand" href="../index.html" aria-label="آس و تاس، خانه"><img width="40" height="46" src="../assets/images/mark.svg" alt=""><span>آس و تاس</span></a>
+      <nav id="menu" aria-label="منوی اصلی">
           <a href="../index.html">خانه</a>
           <a href="../games.html" aria-current="page">بازی‌ها</a>
           <a href="../guide.html">راهنمای بازی</a>
-          <a href="../faq.html">سوالات متداول</a>
-        </nav>
-        <a class="btn login" href="https://asotaasgo.com/gameclub-preview/game.php/login"><svg class="i i-user" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#user"></use></svg>ورود به باشگاه</a>
-        <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="menu" aria-label="منو" hidden><svg class="i i-menu" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#menu"></use></svg><svg class="i i-close" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#close"></use></svg></button>
+          <a href="../faq.html">سؤالات متداول</a>
+      </nav>
+      <div class="account">
+        <a hidden class="saved-link" href="../games.html?saved=1" aria-label="بازی‌های نشان‌شده" title="بازی‌های نشان‌شده"><svg class="i i-bookmark" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#bookmark"></use></svg></a>
+        <a class="btn login" href="https://asotaasgo.com/gameclub-preview/game.php/login" aria-label="ورود به باشگاه"><svg class="i i-user" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#user"></use></svg><span>ورود<span class="extended"> به باشگاه</span></span></a>
       </div>
-    </header>
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="menu" aria-label="منو" hidden><svg class="i i-menu" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#menu"></use></svg><svg class="i i-close" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#close"></use></svg></button>
+    </div>
+  </header>
   <main id="main">
-    <section class="purple detail-top ludo">
-      <div class="wrap detail">
-        <div class="detail-info">
-          <nav class="crumb" aria-label="مسیر صفحه"><a href="../games.html">بازی‌ها</a><svg class="i i-left" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#left"></use></svg><span>رومیزی</span></nav>
-          <h1>منچ</h1>
-          <div class="meta"><span><svg class="i i-users" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#users"></use></svg>۲ یا ۴ نفره</span><span>سریع و کلاسیک</span></div>
-          <p>تاس بنداز، مهره‌های حریف رو بزن و زودتر از همه به خونه برس.</p>
-          <div class="actions">
-            <a class="btn primary" href="https://asotaasgo.com/gameclub-preview/game.php/ludo-lobby.html"><svg class="i i-gamepad" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#gamepad"></use></svg>شروع منچ</a>
-            <button type="button" class="btn ghost share" hidden><svg class="i i-share" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#share"></use></svg>اشتراک‌گذاری</button>
-          </div>
-          <div class="share-msg" role="status"></div>
+    <section class="wrap detail">
+      <div class="game-copy">
+        <a class="text-link back" href="../games.html"><svg class="i i-right" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#right"></use></svg>همهٔ بازی‌ها</a>
+        <h1>منچ</h1>
+        <div class="stats">
+          <span><svg class="i i-users" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#users"></use></svg>۲ یا ۴ نفره</span>
+          <span>رومیزی</span>
+          <span>سریع و کلاسیک</span>
         </div>
-        <div class="detail-art" aria-hidden="true">
-          <div class="burst"></div><div class="sparks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <img src="../assets/images/ludo.webp" class="main-piece" alt="" loading="eager" draggable="false">
+        <p>مهره‌های خود را از خانهٔ شروع تا مرکز صفحه پیش ببرید و پیش از حریف به مقصد برسید.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://asotaasgo.com/gameclub-preview/game.php/ludo-lobby.html"><svg class="i i-play" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#play"></use></svg>ورود به بازی</a>
+          <button type="button" hidden class="save round " data-save="ludo" data-label="منچ" aria-pressed="false" aria-label="نشان کردن منچ"><svg class="i i-bookmark" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#bookmark"></use></svg></button>
+          <button type="button" class="round share" hidden aria-label="اشتراک‌گذاری منچ" title="اشتراک‌گذاری"><svg class="i i-share" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#share"></use></svg></button>
         </div>
+        <div class="share-msg" role="status" dir="auto"></div>
       </div>
-      <svg class="wave" aria-hidden="true" viewBox="0 0 1440 75" preserveAspectRatio="none">
-      <path fill="currentColor" d="M0 13C230 83 473 79 710 47S1175 -4 1440 34V75H0Z"/>
-    </svg>
+      <div class="showcase" role="group" aria-label="پیش‌نمایش بازی منچ">
+        <div class="scene view-ludo" aria-hidden="true"><div class="pv pv-ludo" aria-hidden="true"><div class="pv-board"><svg viewBox="-.5 -.5 16 16" aria-hidden="true"><rect x="-.5" y="-.5" width="16" height="16" rx="1.4" fill="#0A1914"/><rect x="0.55" y="0.55" width="4.9" height="4.9" rx="1.2" fill="#4C8DFF"/><circle cx="2.1" cy="2.1" r=".62" fill="rgba(0,0,0,.2)"/><circle cx="3.9" cy="2.1" r=".62" fill="rgba(0,0,0,.2)"/><circle cx="2.1" cy="3.9" r=".62" fill="rgba(0,0,0,.2)"/><circle cx="3.9" cy="3.9" r=".62" fill="rgba(0,0,0,.2)"/><rect x="9.55" y="0.55" width="4.9" height="4.9" rx="1.2" fill="#FF5A6A"/><circle cx="11.1" cy="2.1" r=".62" fill="rgba(0,0,0,.2)"/><circle cx="12.9" cy="2.1" r=".62" fill="rgba(0,0,0,.2)"/><circle cx="11.1" cy="3.9" r=".62" fill="rgba(0,0,0,.2)"/><circle cx="12.9" cy="3.9" r=".62" fill="rgba(0,0,0,.2)"/><rect x="9.55" y="9.55" width="4.9" height="4.9" rx="1.2" fill="#2FC584"/><circle cx="11.1" cy="11.1" r=".62" fill="rgba(0,0,0,.2)"/><circle cx="12.9" cy="11.1" r=".62" fill="rgba(0,0,0,.2)"/><circle cx="11.1" cy="12.9" r=".62" fill="rgba(0,0,0,.2)"/><circle cx="12.9" cy="12.9" r=".62" fill="rgba(0,0,0,.2)"/><rect x="0.55" y="9.55" width="4.9" height="4.9" rx="1.2" fill="#FFC531"/><circle cx="2.1" cy="11.1" r=".62" fill="rgba(0,0,0,.2)"/><circle cx="3.9" cy="11.1" r=".62" fill="rgba(0,0,0,.2)"/><circle cx="2.1" cy="12.9" r=".62" fill="rgba(0,0,0,.2)"/><circle cx="3.9" cy="12.9" r=".62" fill="rgba(0,0,0,.2)"/><rect x="1.07" y="6.07" width=".86" height=".86" rx=".2" fill="#4C8DFF"/><rect x="2.07" y="6.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="3.07" y="6.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="4.07" y="6.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="5.07" y="6.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="6.07" y="5.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="6.07" y="4.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="6.07" y="3.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="6.07" y="2.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="6.07" y="1.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="6.07" y="0.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="7.07" y="0.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="8.07" y="0.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="8.07" y="1.07" width=".86" height=".86" rx=".2" fill="#FF5A6A"/><rect x="8.07" y="2.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="8.07" y="3.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="8.07" y="4.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="8.07" y="5.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="9.07" y="6.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="10.07" y="6.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="11.07" y="6.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="12.07" y="6.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="13.07" y="6.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="14.07" y="6.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="14.07" y="7.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="14.07" y="8.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="13.07" y="8.07" width=".86" height=".86" rx=".2" fill="#2FC584"/><rect x="12.07" y="8.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="11.07" y="8.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="10.07" y="8.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="9.07" y="8.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="8.07" y="9.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="8.07" y="10.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="8.07" y="11.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="8.07" y="12.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="8.07" y="13.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="8.07" y="14.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="7.07" y="14.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="6.07" y="14.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="6.07" y="13.07" width=".86" height=".86" rx=".2" fill="#FFC531"/><rect x="6.07" y="12.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="6.07" y="11.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="6.07" y="10.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="6.07" y="9.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="5.07" y="8.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="4.07" y="8.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="3.07" y="8.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="2.07" y="8.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="1.07" y="8.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="0.07" y="8.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="0.07" y="7.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="0.07" y="6.07" width=".86" height=".86" rx=".2" fill="#F4F2FA"/><rect x="1.07" y="7.07" width=".86" height=".86" rx=".2" fill="#4C8DFF"/><rect x="2.07" y="7.07" width=".86" height=".86" rx=".2" fill="#4C8DFF"/><rect x="3.07" y="7.07" width=".86" height=".86" rx=".2" fill="#4C8DFF"/><rect x="4.07" y="7.07" width=".86" height=".86" rx=".2" fill="#4C8DFF"/><rect x="5.07" y="7.07" width=".86" height=".86" rx=".2" fill="#4C8DFF"/><rect x="7.07" y="1.07" width=".86" height=".86" rx=".2" fill="#FF5A6A"/><rect x="7.07" y="2.07" width=".86" height=".86" rx=".2" fill="#FF5A6A"/><rect x="7.07" y="3.07" width=".86" height=".86" rx=".2" fill="#FF5A6A"/><rect x="7.07" y="4.07" width=".86" height=".86" rx=".2" fill="#FF5A6A"/><rect x="7.07" y="5.07" width=".86" height=".86" rx=".2" fill="#FF5A6A"/><rect x="13.07" y="7.07" width=".86" height=".86" rx=".2" fill="#2FC584"/><rect x="12.07" y="7.07" width=".86" height=".86" rx=".2" fill="#2FC584"/><rect x="11.07" y="7.07" width=".86" height=".86" rx=".2" fill="#2FC584"/><rect x="10.07" y="7.07" width=".86" height=".86" rx=".2" fill="#2FC584"/><rect x="9.07" y="7.07" width=".86" height=".86" rx=".2" fill="#2FC584"/><rect x="7.07" y="13.07" width=".86" height=".86" rx=".2" fill="#FFC531"/><rect x="7.07" y="12.07" width=".86" height=".86" rx=".2" fill="#FFC531"/><rect x="7.07" y="11.07" width=".86" height=".86" rx=".2" fill="#FFC531"/><rect x="7.07" y="10.07" width=".86" height=".86" rx=".2" fill="#FFC531"/><rect x="7.07" y="9.07" width=".86" height=".86" rx=".2" fill="#FFC531"/><path d="M6 6L7.5 7.5L6 9z" fill="#4C8DFF"/><path d="M6 6L9 6L7.5 7.5z" fill="#FF5A6A"/><path d="M9 6L9 9L7.5 7.5z" fill="#2FC584"/><path d="M6 9L9 9L7.5 7.5z" fill="#FFC531"/></svg>
+      <span class="pv-pawn" style="left:56.25%;top:18.75%"><svg viewBox="0 0 40 50" aria-hidden="true"><ellipse cx="20" cy="47.5" rx="13" ry="2.6" fill="rgba(0,0,0,.35)"/>
+    <circle cx="20" cy="40" r="14" fill="#C93447"/><circle cx="20" cy="37" r="14" fill="#fff"/><circle cx="20" cy="37" r="11" fill="#FF5A6A"/>
+    <path d="M20 30.2l2 4.1 4.5.6-3.3 3.1.8 4.5-4-2.2-4 2.2.8-4.5-3.3-3.1 4.5-.6z" fill="#fff" fill-opacity=".92"/>
+    <path d="M11.5 33a9.5 9.5 0 0 1 7-6" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2.2" stroke-linecap="round"/>
+    </svg></span><span class="pv-pawn" style="left:81.25%;top:56.25%"><svg viewBox="0 0 40 50" aria-hidden="true"><ellipse cx="20" cy="47.5" rx="13" ry="2.6" fill="rgba(0,0,0,.35)"/>
+    <circle cx="20" cy="40" r="14" fill="#1E8A5E"/><circle cx="20" cy="37" r="14" fill="#fff"/><circle cx="20" cy="37" r="11" fill="#2FC584"/>
+    <path d="M20 30.2l2 4.1 4.5.6-3.3 3.1.8 4.5-4-2.2-4 2.2.8-4.5-3.3-3.1 4.5-.6z" fill="#fff" fill-opacity=".92"/>
+    <path d="M11.5 33a9.5 9.5 0 0 1 7-6" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2.2" stroke-linecap="round"/>
+    </svg></span>
+      <span class="pv-layer pv-hop"><span class="pv-pawn" style="left:12.50%;top:43.75%"><svg viewBox="0 0 40 50" aria-hidden="true"><ellipse cx="20" cy="47.5" rx="13" ry="2.6" fill="rgba(0,0,0,.35)"/>
+    <circle cx="20" cy="40" r="14" fill="#2B62D6"/><circle cx="20" cy="37" r="14" fill="#fff"/><circle cx="20" cy="37" r="11" fill="#4C8DFF"/>
+    <path d="M20 30.2l2 4.1 4.5.6-3.3 3.1.8 4.5-4-2.2-4 2.2.8-4.5-3.3-3.1 4.5-.6z" fill="#fff" fill-opacity=".92"/>
+    <path d="M11.5 33a9.5 9.5 0 0 1 7-6" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2.2" stroke-linecap="round"/>
+    </svg></span></span></div>
+      <span class="pv-dice"><span class="f f2"><i></i><i></i></span><span class="f f4"><i></i><i></i><i></i><i></i></span></span></div></div>
+        <button class="round toggle-preview" type="button" aria-label="توقف پیش‌نمایش" hidden><svg class="i i-play" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#play"></use></svg><svg class="i i-pause" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#pause"></use></svg></button>
+      </div>
     </section>
-    <article class="wrap reading how">
-      <h2 class="section-title">چطور <em>منچ</em> بازی کنم؟</h2>
-      <ol class="steps">
-        <li><h3>مهره‌ها رو انتخاب کن</h3><p>تو حالت سریع دو مهره داری و تو حالت کلاسیک چهار تا. می‌تونی هر دو حالت رو دونفره یا چهارنفره بازی کنی.</p></li>
-        <li><h3>با شش شروع کن</h3><p>برای بیرون آوردن مهره باید شش بیاری. روی تاس بزن و از بین مهره‌هایی که می‌تونن حرکت کنن، یکی رو انتخاب کن.</p></li>
-        <li><h3>برس به مرکز</h3><p>مهره‌ها رو دور صفحه بچرخون و از راهروی خودت به وسط برسون. برای رسیدن به مرکز عدد دقیق می‌خوای. اولین نفری که همه رو برسونه برنده‌ست.</p></li>
-      </ol>
-      <aside class="tip"><svg class="i i-bulb" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#bulb"></use></svg><p>اگه روی مهرهٔ حریف توی خونهٔ غیرامن فرود بیای، اون مهره برمی‌گرده به شروع و تو دوباره تاس می‌ندازی.</p></aside>
-      <a class="btn soft" href="../guide.html#friends"><svg class="i i-users" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#users"></use></svg>راهنمای بازی با دوستان</a>
-    </article>
-    <section class="wrap related">
-      <div class="section-heading">
-        <h2 class="section-title">بازی‌های <em>دیگه</em></h2>
-        <a class="see-all" href="../games.html"><svg class="i i-grid" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#grid"></use></svg>همه بازی‌ها</a>
-      </div>
-      <div class="game-grid">
-        <a href="../games/snakes.html" class="tile snakes" data-kind="رومیزی" data-game="snakes" data-name="مار و پله">
-          <div class="art"><img src="../assets/images/snakes.webp" class="" alt="" loading="lazy" draggable="false"></div>
-          <div class="tile-body">
-            <div><h3>مار و پله</h3><span><svg class="i i-users" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#users"></use></svg>۲ تا ۴ نفره</span></div>
-            <span class="tile-play"><svg class="i i-play" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#play"></use></svg></span>
-          </div>
-        </a>
-        <a href="../games/divar.html" class="tile divar" data-kind="رومیزی" data-game="divar" data-name="دیوار">
-          <div class="art"><img src="../assets/images/divar.webp" class="" alt="" loading="lazy" draggable="false"></div>
-          <div class="tile-body">
-            <div><h3>دیوار</h3><span><svg class="i i-users" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#users"></use></svg>۲ یا ۴ نفره</span></div>
-            <span class="tile-play"><svg class="i i-play" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#play"></use></svg></span>
-          </div>
-        </a>
-        <a href="../games/hokm.html" class="tile hokm" data-kind="ورق" data-game="hokm" data-name="حکم">
-          <div class="art"><img src="../assets/images/hokm.webp" class="" alt="" loading="lazy" draggable="false"></div>
-          <div class="tile-body">
-            <div><h3>حکم</h3><span><svg class="i i-users" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#users"></use></svg>۴ نفره</span></div>
-            <span class="tile-play"><svg class="i i-play" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#play"></use></svg></span>
-          </div>
-        </a>
-      </div>
+    <section class="wrap rules">
+      <h2 class="heading">روش بازی منچ</h2>
+      <ol class="steps"><li><h3>انتخاب حالت</h3><p>در حالت سریع دو مهره و در حالت کلاسیک چهار مهره دارید. هر دو حالت را می‌توانید دونفره یا چهارنفره بازی کنید.</p></li><li><h3>خروج با شش</h3><p>برای بیرون آوردن مهره باید شش بیاورید. روی تاس بزنید و از بین مهره‌هایی که امکان حرکت دارند یکی را انتخاب کنید.</p></li><li><h3>رسیدن به مرکز</h3><p>مهره‌ها را دور صفحه بگردانید و از راهروی رنگ خودتان به مرکز برسانید. برای ورود به خانهٔ آخر باید عدد دقیق بیاورید. هر کس زودتر همهٔ مهره‌هایش را برساند، برنده است.</p></li></ol>
+      <aside class="tip"><svg class="i i-bulb" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#bulb"></use></svg><p>با فرود روی مهرهٔ حریف در خانهٔ غیرامن، آن مهره به شروع برمی‌گردد و شما دوباره تاس می‌اندازید.</p></aside>
+      <a class="text-link" href="https://asotaasgo.com/obour/gc/help.html">قوانین کامل بازی‌ها<svg class="i i-arrow" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#arrow"></use></svg></a>
+    </section>
+    <section class="wrap related reveal">
+      <div class="section-bar"><h2 class="heading">بازی‌های دیگر</h2><a class="text-link" href="../games.html">همهٔ بازی‌ها<svg class="i i-arrow" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#arrow"></use></svg></a></div>
+      <div class="grid"><article class="tile" data-game="snakes" data-kind="رومیزی" data-name="مار و پله" data-seats="2 3 4">
+          <a class="tile-link" href="../games/snakes.html">
+            <div class="scene view-snakes" aria-hidden="true"><div class="pv pv-sn" aria-hidden="true"><div class="pv-sn-in"><img loading="lazy" src="../assets/images/sn-board.webp" alt="" draggable="false">
+      <span class="pv-layer pv-sn-s" style="transform:translate(65%,45%)"><b class="pv-snp" style="--pc:#4C8DFF"></b></span><span class="pv-layer pv-sn-s" style="transform:translate(25%,25%)"><b class="pv-snp" style="--pc:#FF5A6A"></b></span>
+      <span class="pv-layer pv-sn-run"><b class="pv-snp" style="--pc:#FFC531"></b></span></div></div></div>
+            <div class="tile-caption">
+              <h3>مار و پله</h3>
+              <span class="player-count"><svg class="i i-users" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#users"></use></svg>۲ تا ۴ نفره</span>
+            </div>
+          </a>
+          <button type="button" hidden class="save round " data-save="snakes" data-label="مار و پله" aria-pressed="false" aria-label="نشان کردن مار و پله"><svg class="i i-bookmark" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#bookmark"></use></svg></button>
+        </article>
+        <article class="tile" data-game="divar" data-kind="رومیزی" data-name="دیوار" data-seats="2 4">
+          <a class="tile-link" href="../games/divar.html">
+            <div class="scene view-divar" aria-hidden="true"><div class="pv pv-dv" aria-hidden="true"><div class="pv-dv-in">
+      <span class="pv-dve pv-dve-t"></span><span class="pv-dve pv-dve-b"></span><i style="left:3.00%;top:3.00%"></i><i style="left:13.63%;top:3.00%"></i><i style="left:24.26%;top:3.00%"></i><i style="left:34.89%;top:3.00%"></i><i style="left:45.52%;top:3.00%"></i><i style="left:56.15%;top:3.00%"></i><i style="left:66.78%;top:3.00%"></i><i style="left:77.41%;top:3.00%"></i><i style="left:88.04%;top:3.00%"></i><i style="left:3.00%;top:13.63%"></i><i style="left:13.63%;top:13.63%"></i><i style="left:24.26%;top:13.63%"></i><i style="left:34.89%;top:13.63%"></i><i style="left:45.52%;top:13.63%"></i><i style="left:56.15%;top:13.63%"></i><i style="left:66.78%;top:13.63%"></i><i style="left:77.41%;top:13.63%"></i><i style="left:88.04%;top:13.63%"></i><i style="left:3.00%;top:24.26%"></i><i style="left:13.63%;top:24.26%"></i><i style="left:24.26%;top:24.26%"></i><i style="left:34.89%;top:24.26%"></i><i style="left:45.52%;top:24.26%"></i><i style="left:56.15%;top:24.26%"></i><i style="left:66.78%;top:24.26%"></i><i style="left:77.41%;top:24.26%"></i><i style="left:88.04%;top:24.26%"></i><i style="left:3.00%;top:34.89%"></i><i style="left:13.63%;top:34.89%"></i><i style="left:24.26%;top:34.89%"></i><i style="left:34.89%;top:34.89%"></i><i style="left:45.52%;top:34.89%"></i><i style="left:56.15%;top:34.89%"></i><i style="left:66.78%;top:34.89%"></i><i style="left:77.41%;top:34.89%"></i><i style="left:88.04%;top:34.89%"></i><i style="left:3.00%;top:45.52%"></i><i style="left:13.63%;top:45.52%"></i><i style="left:24.26%;top:45.52%"></i><i style="left:34.89%;top:45.52%"></i><i style="left:45.52%;top:45.52%"></i><i style="left:56.15%;top:45.52%"></i><i style="left:66.78%;top:45.52%"></i><i style="left:77.41%;top:45.52%"></i><i style="left:88.04%;top:45.52%"></i><i style="left:3.00%;top:56.15%"></i><i style="left:13.63%;top:56.15%"></i><i style="left:24.26%;top:56.15%"></i><i style="left:34.89%;top:56.15%"></i><i style="left:45.52%;top:56.15%"></i><i style="left:56.15%;top:56.15%"></i><i style="left:66.78%;top:56.15%"></i><i style="left:77.41%;top:56.15%"></i><i style="left:88.04%;top:56.15%"></i><i style="left:3.00%;top:66.78%"></i><i style="left:13.63%;top:66.78%"></i><i style="left:24.26%;top:66.78%"></i><i style="left:34.89%;top:66.78%"></i><i style="left:45.52%;top:66.78%"></i><i style="left:56.15%;top:66.78%"></i><i style="left:66.78%;top:66.78%"></i><i style="left:77.41%;top:66.78%"></i><i style="left:88.04%;top:66.78%"></i><i style="left:3.00%;top:77.41%"></i><i style="left:13.63%;top:77.41%"></i><i style="left:24.26%;top:77.41%"></i><i style="left:34.89%;top:77.41%"></i><i style="left:45.52%;top:77.41%"></i><i style="left:56.15%;top:77.41%"></i><i style="left:66.78%;top:77.41%"></i><i style="left:77.41%;top:77.41%"></i><i style="left:88.04%;top:77.41%"></i><i style="left:3.00%;top:88.04%"></i><i style="left:13.63%;top:88.04%"></i><i style="left:24.26%;top:88.04%"></i><i style="left:34.89%;top:88.04%"></i><i style="left:45.52%;top:88.04%"></i><i style="left:56.15%;top:88.04%"></i><i style="left:66.78%;top:88.04%"></i><i style="left:77.41%;top:88.04%"></i><i style="left:88.04%;top:88.04%"></i>
+      <s class="pv-dvw h" style="left:13.63%;top:43.77%;--wc:#FF5A6A"></s><s class="pv-dvw v" style="top:34.89%;left:75.66%;--wc:#4C8DFF"></s><s class="pv-dvw h" style="left:66.78%;top:65.03%;--wc:#FF5A6A"></s><b class="pv-dvp" style="left:46.68%;top:25.42%;--pc:#FF5A6A"></b>
+      <span class="pv-layer pv-dv-wall"><s class="pv-dvw h" style="left:45.52%;top:33.14%;--wc:#4C8DFF"></s></span>
+      <span class="pv-layer pv-dv-step"><b class="pv-dvp" style="left:46.68%;top:67.94%;--pc:#4C8DFF"></b></span></div></div></div>
+            <div class="tile-caption">
+              <h3>دیوار</h3>
+              <span class="player-count"><svg class="i i-users" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#users"></use></svg>۲ یا ۴ نفره</span>
+            </div>
+          </a>
+          <button type="button" hidden class="save round " data-save="divar" data-label="دیوار" aria-pressed="false" aria-label="نشان کردن دیوار"><svg class="i i-bookmark" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#bookmark"></use></svg></button>
+        </article>
+        <article class="tile" data-game="hokm" data-kind="ورق" data-name="حکم" data-seats="4">
+          <a class="tile-link" href="../games/hokm.html">
+            <div class="scene view-hokm" aria-hidden="true"><div class="pv pv-hokm felt tbl-b cards-b" aria-hidden="true">
+      <div class="hk-card red court pv-pile" data-card="37" style="left:30%;top:24%;--r:-18deg" role="img" aria-label="شاه خشت"><span class="ix tl"><b>K</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8 19.6 12 12 22.2 4.4 12z"/></svg></span><span class="ix br"><b>K</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8 19.6 12 12 22.2 4.4 12z"/></svg></span><span class="ct"><svg viewBox="0 0 100 140" aria-hidden="true"><rect class="cb" x="3" y="3" width="94" height="134" rx="5"/>
+    <g><path class="k" d="M16 70C18 53 33 46 50 46 67 46 82 53 84 70Z"/><path class="r2" d="M24 70C26 60 34 54 44 52L50 70Z"/>
+    <path class="gs" d="M43 47 50 66 57 47"/><circle class="g" cx="50" cy="56" r="2.4"/><rect class="nk" x="46" y="39" width="8" height="9"/>
+    <circle class="sk" cx="50" cy="30" r="11"/><path class="hr" d="M39 32C40 45 60 45 61 32 57 38 43 38 39 32Z M39 28C39 21 61 21 61 28 58 24 42 24 39 28Z"/><circle class="ey" cx="46" cy="29.5" r="1.3"/><circle class="ey" cx="54" cy="29.5" r="1.3"/>
+    <path class="mo" d="M47.5 35Q50 36.6 52.5 35"/><path class="g" d="M37 23L39 9 44.5 16 50 7 55.5 16 61 9 63 23Z"/><path class="it" d="M23.1 18h1.8v42h-1.8Z M19 23h10v2.2H19Z M23.1 12l.9-4 .9 4Z"/></g><g transform="rotate(180 50 70)"><path class="k" d="M16 70C18 53 33 46 50 46 67 46 82 53 84 70Z"/><path class="r2" d="M24 70C26 60 34 54 44 52L50 70Z"/>
+    <path class="gs" d="M43 47 50 66 57 47"/><circle class="g" cx="50" cy="56" r="2.4"/><rect class="nk" x="46" y="39" width="8" height="9"/>
+    <circle class="sk" cx="50" cy="30" r="11"/><path class="hr" d="M39 32C40 45 60 45 61 32 57 38 43 38 39 32Z M39 28C39 21 61 21 61 28 58 24 42 24 39 28Z"/><circle class="ey" cx="46" cy="29.5" r="1.3"/><circle class="ey" cx="54" cy="29.5" r="1.3"/>
+    <path class="mo" d="M47.5 35Q50 36.6 52.5 35"/><path class="g" d="M37 23L39 9 44.5 16 50 7 55.5 16 61 9 63 23Z"/><path class="it" d="M23.1 18h1.8v42h-1.8Z M19 23h10v2.2H19Z M23.1 12l.9-4 .9 4Z"/></g><path class="gl2" d="M8 70H92"/>
+    <svg x="74" y="8" width="16" height="16" viewBox="0 0 24 24"><path class="k" d="M12 1.8 19.6 12 12 22.2 4.4 12z"/></svg>
+    <svg x="10" y="116" width="16" height="16" viewBox="0 0 24 24"><path class="k" d="M12 1.8 19.6 12 12 22.2 4.4 12z"/></svg></svg></span><i class="gloss"></i></div><div class="hk-card red court pv-pile" data-card="24" style="left:52%;top:18%;--r:10deg" role="img" aria-label="شاه دل"><span class="ix tl"><b>K</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.3C7.3 17.5 2.8 14 2.8 9.1 2.8 6.1 5.1 3.8 8 3.8c1.7 0 3.1.8 4 2.2.9-1.4 2.3-2.2 4-2.2 2.9 0 5.2 2.3 5.2 5.3 0 4.9-4.5 8.4-9.2 12.2z"/></svg></span><span class="ix br"><b>K</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.3C7.3 17.5 2.8 14 2.8 9.1 2.8 6.1 5.1 3.8 8 3.8c1.7 0 3.1.8 4 2.2.9-1.4 2.3-2.2 4-2.2 2.9 0 5.2 2.3 5.2 5.3 0 4.9-4.5 8.4-9.2 12.2z"/></svg></span><span class="ct"><svg viewBox="0 0 100 140" aria-hidden="true"><rect class="cb" x="3" y="3" width="94" height="134" rx="5"/>
+    <g><path class="k" d="M16 70C18 53 33 46 50 46 67 46 82 53 84 70Z"/><path class="r2" d="M24 70C26 60 34 54 44 52L50 70Z"/>
+    <path class="gs" d="M43 47 50 66 57 47"/><circle class="g" cx="50" cy="56" r="2.4"/><rect class="nk" x="46" y="39" width="8" height="9"/>
+    <circle class="sk" cx="50" cy="30" r="11"/><path class="hr" d="M39 32C40 45 60 45 61 32 57 38 43 38 39 32Z M39 28C39 21 61 21 61 28 58 24 42 24 39 28Z"/><circle class="ey" cx="46" cy="29.5" r="1.3"/><circle class="ey" cx="54" cy="29.5" r="1.3"/>
+    <path class="mo" d="M47.5 35Q50 36.6 52.5 35"/><path class="g" d="M37 23L39 9 44.5 16 50 7 55.5 16 61 9 63 23Z"/><path class="it" d="M23.1 18h1.8v42h-1.8Z M19 23h10v2.2H19Z M23.1 12l.9-4 .9 4Z"/></g><g transform="rotate(180 50 70)"><path class="k" d="M16 70C18 53 33 46 50 46 67 46 82 53 84 70Z"/><path class="r2" d="M24 70C26 60 34 54 44 52L50 70Z"/>
+    <path class="gs" d="M43 47 50 66 57 47"/><circle class="g" cx="50" cy="56" r="2.4"/><rect class="nk" x="46" y="39" width="8" height="9"/>
+    <circle class="sk" cx="50" cy="30" r="11"/><path class="hr" d="M39 32C40 45 60 45 61 32 57 38 43 38 39 32Z M39 28C39 21 61 21 61 28 58 24 42 24 39 28Z"/><circle class="ey" cx="46" cy="29.5" r="1.3"/><circle class="ey" cx="54" cy="29.5" r="1.3"/>
+    <path class="mo" d="M47.5 35Q50 36.6 52.5 35"/><path class="g" d="M37 23L39 9 44.5 16 50 7 55.5 16 61 9 63 23Z"/><path class="it" d="M23.1 18h1.8v42h-1.8Z M19 23h10v2.2H19Z M23.1 12l.9-4 .9 4Z"/></g><path class="gl2" d="M8 70H92"/>
+    <svg x="74" y="8" width="16" height="16" viewBox="0 0 24 24"><path class="k" d="M12 21.3C7.3 17.5 2.8 14 2.8 9.1 2.8 6.1 5.1 3.8 8 3.8c1.7 0 3.1.8 4 2.2.9-1.4 2.3-2.2 4-2.2 2.9 0 5.2 2.3 5.2 5.3 0 4.9-4.5 8.4-9.2 12.2z"/></svg>
+    <svg x="10" y="116" width="16" height="16" viewBox="0 0 24 24"><path class="k" d="M12 21.3C7.3 17.5 2.8 14 2.8 9.1 2.8 6.1 5.1 3.8 8 3.8c1.7 0 3.1.8 4 2.2.9-1.4 2.3-2.2 4-2.2 2.9 0 5.2 2.3 5.2 5.3 0 4.9-4.5 8.4-9.2 12.2z"/></svg></svg></span><i class="gloss"></i></div>
+      <div class="hk-card pv-hand" data-card="51" style="left:30%;--r:-16deg" role="img" aria-label="آس گشنیز"><span class="ix tl"><b>A</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6a4.4 4.4 0 0 0-4.3 5.4A4.4 4.4 0 1 0 9.5 16.4c.9 0 1.7-.3 2.2-.7-.3 2.1-1.1 3.8-2.6 5.3h5.8c-1.5-1.5-2.3-3.2-2.6-5.3.5.4 1.3.7 2.2.7a4.4 4.4 0 1 0 1.8-8.4A4.4 4.4 0 0 0 12 2.6z"/></svg></span><span class="ix br"><b>A</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6a4.4 4.4 0 0 0-4.3 5.4A4.4 4.4 0 1 0 9.5 16.4c.9 0 1.7-.3 2.2-.7-.3 2.1-1.1 3.8-2.6 5.3h5.8c-1.5-1.5-2.3-3.2-2.6-5.3.5.4 1.3.7 2.2.7a4.4 4.4 0 1 0 1.8-8.4A4.4 4.4 0 0 0 12 2.6z"/></svg></span><span class="pp"><svg viewBox="0 0 24 24" aria-hidden="true" class="ace"><path d="M12 2.6a4.4 4.4 0 0 0-4.3 5.4A4.4 4.4 0 1 0 9.5 16.4c.9 0 1.7-.3 2.2-.7-.3 2.1-1.1 3.8-2.6 5.3h5.8c-1.5-1.5-2.3-3.2-2.6-5.3.5.4 1.3.7 2.2.7a4.4 4.4 0 1 0 1.8-8.4A4.4 4.4 0 0 0 12 2.6z"/></svg></span><i class="gloss"></i></div><div class="hk-card court pv-hand" data-card="49" style="left:38%;--r:-8deg" role="img" aria-label="بی‌بی گشنیز"><span class="ix tl"><b>Q</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6a4.4 4.4 0 0 0-4.3 5.4A4.4 4.4 0 1 0 9.5 16.4c.9 0 1.7-.3 2.2-.7-.3 2.1-1.1 3.8-2.6 5.3h5.8c-1.5-1.5-2.3-3.2-2.6-5.3.5.4 1.3.7 2.2.7a4.4 4.4 0 1 0 1.8-8.4A4.4 4.4 0 0 0 12 2.6z"/></svg></span><span class="ix br"><b>Q</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6a4.4 4.4 0 0 0-4.3 5.4A4.4 4.4 0 1 0 9.5 16.4c.9 0 1.7-.3 2.2-.7-.3 2.1-1.1 3.8-2.6 5.3h5.8c-1.5-1.5-2.3-3.2-2.6-5.3.5.4 1.3.7 2.2.7a4.4 4.4 0 1 0 1.8-8.4A4.4 4.4 0 0 0 12 2.6z"/></svg></span><span class="ct"><svg viewBox="0 0 100 140" aria-hidden="true"><rect class="cb" x="3" y="3" width="94" height="134" rx="5"/>
+    <g><path class="k" d="M16 70C18 53 33 46 50 46 67 46 82 53 84 70Z"/><path class="r2" d="M24 70C26 60 34 54 44 52L50 70Z"/>
+    <path class="gs" d="M43 47 50 66 57 47"/><circle class="g" cx="50" cy="56" r="2.4"/><rect class="nk" x="46" y="39" width="8" height="9"/>
+    <circle class="sk" cx="50" cy="30" r="11"/><path class="hr" d="M38 31C36 18 64 18 62 31 64 40 60 46 58 47 59 38 58 30 57 27 52 25 48 25 43 27 42 30 41 38 42 47 40 46 36 40 38 31Z"/><circle class="ey" cx="46" cy="29.5" r="1.3"/><circle class="ey" cx="54" cy="29.5" r="1.3"/>
+    <path class="mo" d="M47.5 35Q50 36.6 52.5 35"/><path class="g" d="M38 22C40 14 60 14 62 22Z M50 9a3 3 0 1 0 .01 0Z M42 15a1.8 1.8 0 1 0 .01 0Z M58 15a1.8 1.8 0 1 0 .01 0Z"/><path class="it2" d="M75.1 34h1.8v26h-1.8Z M76 22a5 5 0 1 0 .01 0Z"/></g><g transform="rotate(180 50 70)"><path class="k" d="M16 70C18 53 33 46 50 46 67 46 82 53 84 70Z"/><path class="r2" d="M24 70C26 60 34 54 44 52L50 70Z"/>
+    <path class="gs" d="M43 47 50 66 57 47"/><circle class="g" cx="50" cy="56" r="2.4"/><rect class="nk" x="46" y="39" width="8" height="9"/>
+    <circle class="sk" cx="50" cy="30" r="11"/><path class="hr" d="M38 31C36 18 64 18 62 31 64 40 60 46 58 47 59 38 58 30 57 27 52 25 48 25 43 27 42 30 41 38 42 47 40 46 36 40 38 31Z"/><circle class="ey" cx="46" cy="29.5" r="1.3"/><circle class="ey" cx="54" cy="29.5" r="1.3"/>
+    <path class="mo" d="M47.5 35Q50 36.6 52.5 35"/><path class="g" d="M38 22C40 14 60 14 62 22Z M50 9a3 3 0 1 0 .01 0Z M42 15a1.8 1.8 0 1 0 .01 0Z M58 15a1.8 1.8 0 1 0 .01 0Z"/><path class="it2" d="M75.1 34h1.8v26h-1.8Z M76 22a5 5 0 1 0 .01 0Z"/></g><path class="gl2" d="M8 70H92"/>
+    <svg x="74" y="8" width="16" height="16" viewBox="0 0 24 24"><path class="k" d="M12 2.6a4.4 4.4 0 0 0-4.3 5.4A4.4 4.4 0 1 0 9.5 16.4c.9 0 1.7-.3 2.2-.7-.3 2.1-1.1 3.8-2.6 5.3h5.8c-1.5-1.5-2.3-3.2-2.6-5.3.5.4 1.3.7 2.2.7a4.4 4.4 0 1 0 1.8-8.4A4.4 4.4 0 0 0 12 2.6z"/></svg>
+    <svg x="10" y="116" width="16" height="16" viewBox="0 0 24 24"><path class="k" d="M12 2.6a4.4 4.4 0 0 0-4.3 5.4A4.4 4.4 0 1 0 9.5 16.4c.9 0 1.7-.3 2.2-.7-.3 2.1-1.1 3.8-2.6 5.3h5.8c-1.5-1.5-2.3-3.2-2.6-5.3.5.4 1.3.7 2.2.7a4.4 4.4 0 1 0 1.8-8.4A4.4 4.4 0 0 0 12 2.6z"/></svg></svg></span><i class="gloss"></i></div><div class="hk-card red court pv-hand" data-card="23" style="left:46%;--r:0deg" role="img" aria-label="بی‌بی دل"><span class="ix tl"><b>Q</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.3C7.3 17.5 2.8 14 2.8 9.1 2.8 6.1 5.1 3.8 8 3.8c1.7 0 3.1.8 4 2.2.9-1.4 2.3-2.2 4-2.2 2.9 0 5.2 2.3 5.2 5.3 0 4.9-4.5 8.4-9.2 12.2z"/></svg></span><span class="ix br"><b>Q</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.3C7.3 17.5 2.8 14 2.8 9.1 2.8 6.1 5.1 3.8 8 3.8c1.7 0 3.1.8 4 2.2.9-1.4 2.3-2.2 4-2.2 2.9 0 5.2 2.3 5.2 5.3 0 4.9-4.5 8.4-9.2 12.2z"/></svg></span><span class="ct"><svg viewBox="0 0 100 140" aria-hidden="true"><rect class="cb" x="3" y="3" width="94" height="134" rx="5"/>
+    <g><path class="k" d="M16 70C18 53 33 46 50 46 67 46 82 53 84 70Z"/><path class="r2" d="M24 70C26 60 34 54 44 52L50 70Z"/>
+    <path class="gs" d="M43 47 50 66 57 47"/><circle class="g" cx="50" cy="56" r="2.4"/><rect class="nk" x="46" y="39" width="8" height="9"/>
+    <circle class="sk" cx="50" cy="30" r="11"/><path class="hr" d="M38 31C36 18 64 18 62 31 64 40 60 46 58 47 59 38 58 30 57 27 52 25 48 25 43 27 42 30 41 38 42 47 40 46 36 40 38 31Z"/><circle class="ey" cx="46" cy="29.5" r="1.3"/><circle class="ey" cx="54" cy="29.5" r="1.3"/>
+    <path class="mo" d="M47.5 35Q50 36.6 52.5 35"/><path class="g" d="M38 22C40 14 60 14 62 22Z M50 9a3 3 0 1 0 .01 0Z M42 15a1.8 1.8 0 1 0 .01 0Z M58 15a1.8 1.8 0 1 0 .01 0Z"/><path class="it2" d="M75.1 34h1.8v26h-1.8Z M76 22a5 5 0 1 0 .01 0Z"/></g><g transform="rotate(180 50 70)"><path class="k" d="M16 70C18 53 33 46 50 46 67 46 82 53 84 70Z"/><path class="r2" d="M24 70C26 60 34 54 44 52L50 70Z"/>
+    <path class="gs" d="M43 47 50 66 57 47"/><circle class="g" cx="50" cy="56" r="2.4"/><rect class="nk" x="46" y="39" width="8" height="9"/>
+    <circle class="sk" cx="50" cy="30" r="11"/><path class="hr" d="M38 31C36 18 64 18 62 31 64 40 60 46 58 47 59 38 58 30 57 27 52 25 48 25 43 27 42 30 41 38 42 47 40 46 36 40 38 31Z"/><circle class="ey" cx="46" cy="29.5" r="1.3"/><circle class="ey" cx="54" cy="29.5" r="1.3"/>
+    <path class="mo" d="M47.5 35Q50 36.6 52.5 35"/><path class="g" d="M38 22C40 14 60 14 62 22Z M50 9a3 3 0 1 0 .01 0Z M42 15a1.8 1.8 0 1 0 .01 0Z M58 15a1.8 1.8 0 1 0 .01 0Z"/><path class="it2" d="M75.1 34h1.8v26h-1.8Z M76 22a5 5 0 1 0 .01 0Z"/></g><path class="gl2" d="M8 70H92"/>
+    <svg x="74" y="8" width="16" height="16" viewBox="0 0 24 24"><path class="k" d="M12 21.3C7.3 17.5 2.8 14 2.8 9.1 2.8 6.1 5.1 3.8 8 3.8c1.7 0 3.1.8 4 2.2.9-1.4 2.3-2.2 4-2.2 2.9 0 5.2 2.3 5.2 5.3 0 4.9-4.5 8.4-9.2 12.2z"/></svg>
+    <svg x="10" y="116" width="16" height="16" viewBox="0 0 24 24"><path class="k" d="M12 21.3C7.3 17.5 2.8 14 2.8 9.1 2.8 6.1 5.1 3.8 8 3.8c1.7 0 3.1.8 4 2.2.9-1.4 2.3-2.2 4-2.2 2.9 0 5.2 2.3 5.2 5.3 0 4.9-4.5 8.4-9.2 12.2z"/></svg></svg></span><i class="gloss"></i></div><div class="hk-card red court pv-hand" data-card="35" style="left:54%;--r:8deg" role="img" aria-label="سرباز خشت"><span class="ix tl"><b>J</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8 19.6 12 12 22.2 4.4 12z"/></svg></span><span class="ix br"><b>J</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8 19.6 12 12 22.2 4.4 12z"/></svg></span><span class="ct"><svg viewBox="0 0 100 140" aria-hidden="true"><rect class="cb" x="3" y="3" width="94" height="134" rx="5"/>
+    <g><path class="k" d="M16 70C18 53 33 46 50 46 67 46 82 53 84 70Z"/><path class="r2" d="M24 70C26 60 34 54 44 52L50 70Z"/>
+    <path class="gs" d="M43 47 50 66 57 47"/><circle class="g" cx="50" cy="56" r="2.4"/><rect class="nk" x="46" y="39" width="8" height="9"/>
+    <circle class="sk" cx="50" cy="30" r="11"/><path class="hr" d="M39 29C39 20 61 20 61 29 58 24 42 24 39 29Z"/><circle class="ey" cx="46" cy="29.5" r="1.3"/><circle class="ey" cx="54" cy="29.5" r="1.3"/>
+    <path class="mo" d="M47.5 35Q50 36.6 52.5 35"/><path class="ht2" d="M36 23C37 14 63 14 64 23Z M61 17C68 9 74 11 71 18 69 15 66 15 63 19Z"/><path class="it" d="M23 14h1.8v46H23Z M23.9 10l6 5-6 5Z"/></g><g transform="rotate(180 50 70)"><path class="k" d="M16 70C18 53 33 46 50 46 67 46 82 53 84 70Z"/><path class="r2" d="M24 70C26 60 34 54 44 52L50 70Z"/>
+    <path class="gs" d="M43 47 50 66 57 47"/><circle class="g" cx="50" cy="56" r="2.4"/><rect class="nk" x="46" y="39" width="8" height="9"/>
+    <circle class="sk" cx="50" cy="30" r="11"/><path class="hr" d="M39 29C39 20 61 20 61 29 58 24 42 24 39 29Z"/><circle class="ey" cx="46" cy="29.5" r="1.3"/><circle class="ey" cx="54" cy="29.5" r="1.3"/>
+    <path class="mo" d="M47.5 35Q50 36.6 52.5 35"/><path class="ht2" d="M36 23C37 14 63 14 64 23Z M61 17C68 9 74 11 71 18 69 15 66 15 63 19Z"/><path class="it" d="M23 14h1.8v46H23Z M23.9 10l6 5-6 5Z"/></g><path class="gl2" d="M8 70H92"/>
+    <svg x="74" y="8" width="16" height="16" viewBox="0 0 24 24"><path class="k" d="M12 1.8 19.6 12 12 22.2 4.4 12z"/></svg>
+    <svg x="10" y="116" width="16" height="16" viewBox="0 0 24 24"><path class="k" d="M12 1.8 19.6 12 12 22.2 4.4 12z"/></svg></svg></span><i class="gloss"></i></div><div class="hk-card court pv-hand" data-card="10" style="left:62%;--r:16deg" role="img" aria-label="بی‌بی پیک"><span class="ix tl"><b>Q</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C9 6.6 4 9.3 4 13.5c0 2.6 2 4.4 4.3 4.4 1.3 0 2.5-.6 3.1-1.5-.3 2-1.1 3.6-2.6 5.1h6.4c-1.5-1.5-2.3-3.1-2.6-5.1.6.9 1.8 1.5 3.1 1.5 2.3 0 4.3-1.8 4.3-4.4C20 9.3 15 6.6 12 2z"/></svg></span><span class="ix br"><b>Q</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C9 6.6 4 9.3 4 13.5c0 2.6 2 4.4 4.3 4.4 1.3 0 2.5-.6 3.1-1.5-.3 2-1.1 3.6-2.6 5.1h6.4c-1.5-1.5-2.3-3.1-2.6-5.1.6.9 1.8 1.5 3.1 1.5 2.3 0 4.3-1.8 4.3-4.4C20 9.3 15 6.6 12 2z"/></svg></span><span class="ct"><svg viewBox="0 0 100 140" aria-hidden="true"><rect class="cb" x="3" y="3" width="94" height="134" rx="5"/>
+    <g><path class="k" d="M16 70C18 53 33 46 50 46 67 46 82 53 84 70Z"/><path class="r2" d="M24 70C26 60 34 54 44 52L50 70Z"/>
+    <path class="gs" d="M43 47 50 66 57 47"/><circle class="g" cx="50" cy="56" r="2.4"/><rect class="nk" x="46" y="39" width="8" height="9"/>
+    <circle class="sk" cx="50" cy="30" r="11"/><path class="hr" d="M38 31C36 18 64 18 62 31 64 40 60 46 58 47 59 38 58 30 57 27 52 25 48 25 43 27 42 30 41 38 42 47 40 46 36 40 38 31Z"/><circle class="ey" cx="46" cy="29.5" r="1.3"/><circle class="ey" cx="54" cy="29.5" r="1.3"/>
+    <path class="mo" d="M47.5 35Q50 36.6 52.5 35"/><path class="g" d="M38 22C40 14 60 14 62 22Z M50 9a3 3 0 1 0 .01 0Z M42 15a1.8 1.8 0 1 0 .01 0Z M58 15a1.8 1.8 0 1 0 .01 0Z"/><path class="it2" d="M75.1 34h1.8v26h-1.8Z M76 22a5 5 0 1 0 .01 0Z"/></g><g transform="rotate(180 50 70)"><path class="k" d="M16 70C18 53 33 46 50 46 67 46 82 53 84 70Z"/><path class="r2" d="M24 70C26 60 34 54 44 52L50 70Z"/>
+    <path class="gs" d="M43 47 50 66 57 47"/><circle class="g" cx="50" cy="56" r="2.4"/><rect class="nk" x="46" y="39" width="8" height="9"/>
+    <circle class="sk" cx="50" cy="30" r="11"/><path class="hr" d="M38 31C36 18 64 18 62 31 64 40 60 46 58 47 59 38 58 30 57 27 52 25 48 25 43 27 42 30 41 38 42 47 40 46 36 40 38 31Z"/><circle class="ey" cx="46" cy="29.5" r="1.3"/><circle class="ey" cx="54" cy="29.5" r="1.3"/>
+    <path class="mo" d="M47.5 35Q50 36.6 52.5 35"/><path class="g" d="M38 22C40 14 60 14 62 22Z M50 9a3 3 0 1 0 .01 0Z M42 15a1.8 1.8 0 1 0 .01 0Z M58 15a1.8 1.8 0 1 0 .01 0Z"/><path class="it2" d="M75.1 34h1.8v26h-1.8Z M76 22a5 5 0 1 0 .01 0Z"/></g><path class="gl2" d="M8 70H92"/>
+    <svg x="74" y="8" width="16" height="16" viewBox="0 0 24 24"><path class="k" d="M12 2C9 6.6 4 9.3 4 13.5c0 2.6 2 4.4 4.3 4.4 1.3 0 2.5-.6 3.1-1.5-.3 2-1.1 3.6-2.6 5.1h6.4c-1.5-1.5-2.3-3.1-2.6-5.1.6.9 1.8 1.5 3.1 1.5 2.3 0 4.3-1.8 4.3-4.4C20 9.3 15 6.6 12 2z"/></svg>
+    <svg x="10" y="116" width="16" height="16" viewBox="0 0 24 24"><path class="k" d="M12 2C9 6.6 4 9.3 4 13.5c0 2.6 2 4.4 4.3 4.4 1.3 0 2.5-.6 3.1-1.5-.3 2-1.1 3.6-2.6 5.1h6.4c-1.5-1.5-2.3-3.1-2.6-5.1.6.9 1.8 1.5 3.1 1.5 2.3 0 4.3-1.8 4.3-4.4C20 9.3 15 6.6 12 2z"/></svg></svg></span><i class="gloss"></i></div>
+      <div class="hk-card pv-fly pv-fly-a" data-card="51" style="left:40%;top:30%;--r:-6deg" role="img" aria-label="آس گشنیز"><span class="ix tl"><b>A</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6a4.4 4.4 0 0 0-4.3 5.4A4.4 4.4 0 1 0 9.5 16.4c.9 0 1.7-.3 2.2-.7-.3 2.1-1.1 3.8-2.6 5.3h5.8c-1.5-1.5-2.3-3.2-2.6-5.3.5.4 1.3.7 2.2.7a4.4 4.4 0 1 0 1.8-8.4A4.4 4.4 0 0 0 12 2.6z"/></svg></span><span class="ix br"><b>A</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6a4.4 4.4 0 0 0-4.3 5.4A4.4 4.4 0 1 0 9.5 16.4c.9 0 1.7-.3 2.2-.7-.3 2.1-1.1 3.8-2.6 5.3h5.8c-1.5-1.5-2.3-3.2-2.6-5.3.5.4 1.3.7 2.2.7a4.4 4.4 0 1 0 1.8-8.4A4.4 4.4 0 0 0 12 2.6z"/></svg></span><span class="pp"><svg viewBox="0 0 24 24" aria-hidden="true" class="ace"><path d="M12 2.6a4.4 4.4 0 0 0-4.3 5.4A4.4 4.4 0 1 0 9.5 16.4c.9 0 1.7-.3 2.2-.7-.3 2.1-1.1 3.8-2.6 5.3h5.8c-1.5-1.5-2.3-3.2-2.6-5.3.5.4 1.3.7 2.2.7a4.4 4.4 0 1 0 1.8-8.4A4.4 4.4 0 0 0 12 2.6z"/></svg></span><i class="gloss"></i></div><div class="hk-card pv-fly pv-fly-b" data-card="12" style="left:47%;top:26%;--r:14deg" role="img" aria-label="آس پیک"><span class="ix tl"><b>A</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C9 6.6 4 9.3 4 13.5c0 2.6 2 4.4 4.3 4.4 1.3 0 2.5-.6 3.1-1.5-.3 2-1.1 3.6-2.6 5.1h6.4c-1.5-1.5-2.3-3.1-2.6-5.1.6.9 1.8 1.5 3.1 1.5 2.3 0 4.3-1.8 4.3-4.4C20 9.3 15 6.6 12 2z"/></svg></span><span class="ix br"><b>A</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C9 6.6 4 9.3 4 13.5c0 2.6 2 4.4 4.3 4.4 1.3 0 2.5-.6 3.1-1.5-.3 2-1.1 3.6-2.6 5.1h6.4c-1.5-1.5-2.3-3.1-2.6-5.1.6.9 1.8 1.5 3.1 1.5 2.3 0 4.3-1.8 4.3-4.4C20 9.3 15 6.6 12 2z"/></svg></span><span class="pp"><svg viewBox="0 0 24 24" class="ring" aria-hidden="true"><path d="M12 1.2a10.8 10.8 0 1 0 0 21.6 10.8 10.8 0 1 0 0-21.6zm0 1.4a9.4 9.4 0 1 1 0 18.8 9.4 9.4 0 1 1 0-18.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" class="ace sp"><path d="M12 2C9 6.6 4 9.3 4 13.5c0 2.6 2 4.4 4.3 4.4 1.3 0 2.5-.6 3.1-1.5-.3 2-1.1 3.6-2.6 5.1h6.4c-1.5-1.5-2.3-3.1-2.6-5.1.6.9 1.8 1.5 3.1 1.5 2.3 0 4.3-1.8 4.3-4.4C20 9.3 15 6.6 12 2z"/></svg></span><i class="gloss"></i></div></div></div>
+            <div class="tile-caption">
+              <h3>حکم</h3>
+              <span class="player-count"><svg class="i i-users" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#users"></use></svg>۴ نفره</span>
+            </div>
+          </a>
+          <button type="button" hidden class="save round " data-save="hokm" data-label="حکم" aria-pressed="false" aria-label="نشان کردن حکم"><svg class="i i-bookmark" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#bookmark"></use></svg></button>
+        </article></div>
     </section>
   </main>
-  <footer class="footer">
-    <div class="wrap footer-inner">
-      <a class="brand" href="../index.html" aria-label="آس و تاس، خانه">
-          <svg aria-hidden="true" viewBox="0 0 56 54" width="51" height="49">
-            <g transform="rotate(-14 28 27)">
-              <rect x="15" y="13" width="36" height="36" rx="10" fill="#ffac12"/>
-              <rect x="10" y="6" width="38" height="38" rx="10" fill="#ffda37"/>
-              <path d="M18 10h15" stroke="#fff2ac" stroke-width="2.5" stroke-linecap="round"/>
-              <g fill="#421596"><circle cx="20" cy="16" r="3.35"/><circle cx="38" cy="16" r="3.35"/><circle cx="29" cy="25" r="3.35"/><circle cx="20" cy="34" r="3.35"/><circle cx="38" cy="34" r="3.35"/></g>
-            </g>
-          </svg><span>آس و تاس</span>
-        </a>
+  <footer>
+    <div class="wrap foot">
+      <a class="brand" href="../index.html" aria-label="آس و تاس، خانه"><img width="40" height="46" src="../assets/images/mark.svg" alt=""><span>آس و تاس</span></a>
       <nav aria-label="پیوندهای پایین صفحه">
         <a href="../games.html">بازی‌ها</a>
         <a href="../guide.html">راهنمای بازی</a>
-        <a href="../faq.html">سوالات متداول</a>
-        <a href="../download.html">دانلود برنامه</a>
+        <a href="../faq.html">سؤالات متداول</a>
+        <a href="../download.html">دریافت برنامه</a>
       </nav>
-      <small>© آس و تاس</small>
+      <small>© باشگاه بازی آس و تاس</small>
     </div>
   </footer>
+  <div role="status" class="toast"></div>
 </body>
 </html>
