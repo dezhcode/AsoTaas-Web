@@ -1,0 +1,387 @@
+/* حکم: میز سبز مدرن، ورق «درشت‌خوان» (عدد و نماد بزرگ بالا سمت راست)، دست بادبزنی و
+   برگ های هر دور روی هم وسط میز. طرح: صفحه طراحی «حکم AsoTas». */
+html:has(body.hokm){overflow:hidden}
+body.hokm{--felt:#1A7A47;--gold:#F5C451;--gold-ink:#3A2A00;--red:#D62839;--black:#1C2230;
+  margin:0;height:100vh;height:var(--app-h,100dvh);overflow:hidden;display:flex;flex-direction:column;color:#fff;
+  background:radial-gradient(120% 80% at 50% 30%,var(--f2) 0%,var(--f3) 60%,#050a07 130%) fixed;
+  -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+body.hokm .appbar{background:transparent;color:#fff;flex:none}
+body.hokm .appbar-in{min-height:0;padding-block:var(--space-2) var(--space-2);gap:var(--space-2)}
+.hk-ib{width:44px;height:44px;flex:none;border-radius:14px;display:grid;place-items:center;color:#fff;background:rgba(0,0,0,.22)}
+.hk-ib svg{width:20px;height:20px}
+.hk-ib:active{transform:scale(.94)}
+
+/* امتیاز: ما | حکم | حریف */
+.hk-score{flex:1;min-width:0;height:62px;display:grid;grid-template-columns:minmax(0,1fr) 62px minmax(0,1fr);align-items:center;border-radius:20px;background:rgba(0,0,0,.22)}
+.hk-score .tm{display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.15}
+.hk-score .tm span{font-size:11px;font-weight:600;color:rgba(255,255,255,.8)}
+.hk-score .tm.us span{color:var(--gold)}
+.hk-score .tm b{font-size:21px;font-weight:800}
+.hk-score .tm b small{font-size:12px;font-weight:600;color:rgba(255,255,255,.6)}
+.hk-score .tm em{font-style:normal;font-size:10.5px;color:rgba(255,255,255,.72)}
+.hk-trump{display:flex;flex-direction:column;align-items:center;gap:2px}
+.hk-trump .disc{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:0 0 0 3px var(--gold)}
+.hk-trump .disc svg{width:21px;height:21px}
+.hk-trump .disc.unset{background:transparent;box-shadow:none;border:2px dashed rgba(255,255,255,.5);color:rgba(255,255,255,.7);font-weight:800}
+.hk-trump small{font-size:10px;font-weight:600;color:rgba(255,255,255,.82)}
+.hk-trump .disc.pop{animation:hk-pop .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes hk-pop{0%{transform:scale(.3)}100%{transform:scale(1)}}
+
+/* صفحه بازی */
+.hk-page{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--space-2);
+  padding:0 max(var(--space-3),var(--sa-r,0px)) calc(var(--space-2) + max(var(--sa-env-b),var(--sa-b,0px))) max(var(--space-3),var(--sa-l,0px));
+  max-width:520px;width:100%;margin:0 auto;box-sizing:border-box;overflow:hidden}
+.hk-table{position:relative;flex:1;min-height:0;box-sizing:border-box;padding:12px 8px;border-radius:28px;direction:ltr;
+  box-shadow:var(--rim),inset 0 0 36px rgba(0,0,0,.32);
+  display:grid;grid-template-columns:minmax(0,1fr) 206px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:6px}
+.hk-seat{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;direction:rtl;min-width:0;transition:opacity .2s}
+.hk-seat[data-rel="2"]{grid-column:2;grid-row:1}
+.hk-seat[data-rel="3"]{grid-column:1;grid-row:2;align-self:center}
+.hk-seat[data-rel="1"]{grid-column:3;grid-row:2;align-self:center}
+.hk-seat .avatar{--size:50px;padding:3px}
+.hk-seat b{font-size:13px;font-weight:800;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hk-seat em{font-style:normal;font-size:11px;color:rgba(255,255,255,.78);white-space:nowrap}
+.hk-seat em.hk{color:var(--gold)}
+.hk-seat.out{opacity:.55}
+.hk-crown{position:absolute;top:-4px;right:calc(50% - 32px);width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--gold);box-shadow:0 0 0 2px var(--felt);z-index:2}
+.hk-crown svg{width:13px;height:13px}
+.hk-seat .avatar.timer{background:conic-gradient(var(--gold) calc(var(--t,1)*360deg),rgba(255,255,255,.2) 0);transition:--t .25s linear}
+
+.hk-center{grid-column:2;grid-row:2;position:relative;align-self:stretch;display:grid;place-items:center;direction:rtl}
+.hk-pile{position:relative;width:206px;height:236px;transform:scale(var(--pile,1));transform-origin:50% 50%}
+.hk-pile .hk-card{transition:transform .2s,box-shadow .2s}
+/* برگ های میز با جاذبه سُر می خورند و با انگشت هل داده می شوند (hokm.js، «برگ های وسط میز»)؛
+   جابه جایی با translate و rotate، پس transform برگ دست نمی خورد */
+.hk-pile .hk-card.tc{touch-action:none;cursor:grab;will-change:translate,rotate}
+.hk-pile .hk-card.tc.held{cursor:grabbing}
+.hk-pile .hk-card.win{box-shadow:0 0 0 3px var(--gold),0 10px 20px rgba(0,0,0,.4)}
+.hk-pile .hk-card .crown{position:absolute;z-index:4;top:-1px;right:-1px;width:24px;height:24px;border-radius:0 0 0 10px;display:grid;place-items:center;background:var(--gold)}
+.hk-pile .hk-card .crown svg{width:14px;height:14px}
+.hk-tip{position:absolute;z-index:50;top:-34px;left:0;right:0;margin:0 auto;width:max-content;max-width:100%;padding:2px 10px;border-radius:999px;background:rgba(0,0,0,.28);font-size:11.5px;font-weight:600;color:#FFE08F;white-space:nowrap}
+.hk-wait{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font-size:13px;font-weight:600;color:rgba(255,255,255,.88)}
+.hk-wait .spinner{border-color:rgba(255,255,255,.25);border-top-color:#fff}
+
+/* انتخاب حکم (حاکم) */
+.hk-pick{width:204px;box-sizing:border-box;padding:10px 12px 10px;border-radius:22px;background:rgba(0,0,0,.4);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;animation:pop-in .22s ease-out;z-index:20}
+.hk-pick h2{font-size:17px;line-height:24px;font-weight:800;font-family:var(--font-peyda)}
+.hk-pick p{font-size:11.5px;line-height:18px;color:rgba(255,255,255,.8)}
+.hk-pick .suits{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+.hk-pick .suits button{height:50px;border-radius:14px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12.5px;font-weight:800}
+.hk-pick .suits button svg{width:24px;height:24px}
+.hk-pick .suits button[aria-pressed="true"]{box-shadow:0 0 0 3px var(--gold)}
+.hk-pick .ok{width:100%;min-height:42px;--bg:var(--gold);--fg:var(--gold-ink);--edge:rgba(0,0,0,.3);font-size:15px}
+
+/* نوار من: نوبت، زمان، راهنما. پایین سمت راست با فاصله ثابت از دیواره میز؛ سمت چپ همان ردیف
+   دکمه «چت کن» است و جایش از پیش کنار گذاشته شده تا روی هم نیفتند (در هر عرضی) */
+.hk-table{--wall:6px}
+.tbl-b .hk-table,.hk-table.tbl-b{--wall:13px}
+.hk-me{grid-column:1/4;grid-row:3;display:flex;justify-content:flex-start;align-items:center;direction:rtl;min-width:0;min-height:56px;
+  padding-inline-start:var(--wall);padding-inline-end:calc(var(--wall) + var(--chat-w,112px) + 10px);padding-bottom:4px}
+.hk-mb{position:relative;display:flex;align-items:center;gap:10px;direction:rtl;min-width:0;max-width:100%;box-sizing:border-box;
+  padding:6px;padding-inline-end:18px;border-radius:999px;color:#fff;background:rgba(0,0,0,.3);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);transition:box-shadow .2s,background .2s}
+.hk-mb.solo{padding-inline-start:18px;min-height:44px}
+.hk-mb.mine{background:rgba(0,0,0,.38);box-shadow:inset 0 0 0 1.5px rgba(245,196,81,.75)}
+.hk-mb .avatar{--size:44px;padding:3px;flex:none}
+.hk-mb .txt{display:flex;flex-direction:column;gap:1px;min-width:0;text-align:start}
+.hk-mb .txt b{display:block;font-size:14.5px;line-height:20px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hk-mb .txt>span{font-size:12px;line-height:17px;color:rgba(255,255,255,.78);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* زمان نوبت: نشان کوچک روی لبه بالای جعبه (جای افقی نمی گیرد) */
+.hk-mb .clock{position:absolute;top:-10px;inset-inline-end:16px;padding:0 9px;border-radius:999px;background:var(--gold);color:var(--gold-ink);font-size:11.5px;line-height:20px;font-weight:800}
+.hk-mb .clock:empty{display:none}
+/* دکمه گفتگو: آیکون و «چت کن»، هم ردیف و هم قد نوار من، با همان فاصله از دیواره */
+.hk-chat{position:absolute;left:calc(8px + var(--wall));bottom:22px;z-index:3;width:auto;height:44px;padding:0 12px 0 16px;border-radius:22px;
+  display:flex;align-items:center;gap:6px;direction:rtl;font-size:13.5px;font-weight:800;white-space:nowrap}
+.hk-chat>i{display:grid}
+.hk-chat svg{width:20px;height:20px}
+.hk-chat .badge{box-shadow:0 0 0 2px var(--felt)}
+/* حباب گفتگو روی میز (دم رو به گوینده) */
+@media (max-width:330px){.hk-table{--chat-w:44px}.hk-chat .lb{display:none}.hk-chat{padding:0;width:44px;justify-content:center}}
+
+/* دست بادبزنی */
+.hk-hand{position:relative;flex:none;height:150px;direction:ltr}
+.hk-hand .hk-card{left:calc(50% - 32px);bottom:14px;transform-origin:50% 520px;transform:rotate(var(--a,0deg)) translate(var(--jx,0px),calc(var(--y,0px) + var(--jy,0px)));transition:transform .24s cubic-bezier(.2,.8,.3,1),filter .2s,box-shadow .2s}
+.hk-hand .hk-back{left:calc(50% - 32px);bottom:14px;transform-origin:50% 520px}
+/* سایه واقعی برگ های دست: نور از بالا راست، پس هر برگ روی برگ زیری (سمت چپش) سه لایه سایه
+   می اندازد: خط تماس تیز و تیره درست کنار لبه، نیم سایه نرم، و سایه پخش محیطی. هر چه برگ بالاتر
+   باشد (قابل بازی، در حال کشیدن) سایه دورتر، پخش تر و کم رنگ تر از لبه می شود؛ برگ های پایین
+   (غیرقابل بازی) سایه کوتاه و تیره تر. --cin لبه داخلی هر طرح را نگه می دارد. */
+.hk-hand .hk-card{--cin:inset 0 0 0 .5px rgba(0,0,0,.16);
+  box-shadow:var(--cin),-.5px 0 .5px rgba(0,0,0,.34),-2px 2px 4px rgba(0,0,0,.24),-7px 9px 14px -3px rgba(0,0,0,.24)}
+.hk-hand .hk-card.ok{--y:-24px;cursor:pointer;
+  box-shadow:var(--cin),-.5px 0 .5px rgba(0,0,0,.26),-3px 5px 8px rgba(0,0,0,.22),-11px 18px 24px -4px rgba(0,0,0,.34),0 26px 30px -14px rgba(0,0,0,.35)}
+.hk-hand .hk-card.no{--y:10px;filter:brightness(.6) saturate(.6);
+  box-shadow:var(--cin),-.5px 0 .5px rgba(0,0,0,.4),-1.5px 1.5px 2.5px rgba(0,0,0,.28),-4px 5px 8px -2px rgba(0,0,0,.2)}
+.hk-hand .hk-card.drag{box-shadow:var(--cin),-1px 1px 1px rgba(0,0,0,.18),-6px 12px 16px rgba(0,0,0,.2),-18px 34px 40px -6px rgba(0,0,0,.36)!important}
+/* نور روی خود برگ: لبه بالا کمی روشن تر، پایین (نزدیک دست) کمی در سایه */
+.hk-hand .hk-card::after{content:"";position:absolute;inset:0;z-index:5;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.12) 0%,rgba(255,255,255,0) 20%,rgba(0,0,0,0) 58%,rgba(0,0,0,.13) 100%)}
+.cards-d .hk-hand .hk-card{--cin:inset 0 0 0 .03em rgba(255,255,255,.9)}
+.hk-hand .hk-card.ok:active{--y:-30px}
+.hk-hand .hk-card.in{animation:hk-in .32s cubic-bezier(.2,.8,.3,1.2) both}
+@keyframes hk-in{0%{opacity:0;transform:rotate(var(--a,0deg)) translateY(60px) rotateY(90deg)}45%{opacity:1;transform:rotate(var(--a,0deg)) translateY(10px) rotateY(90deg)}}
+.hk-hand .hk-card{touch-action:none}
+.hk-hand .hk-card.drag{transition:none;z-index:60!important}
+
+/* ورق و پشت ورق: static/cards.css (طرح با کلاس cards-a/b/c روی body) */
+/* برگ در حال پرتاب: سایه هوایی بزرگ و محو که موقع نشستن جمع می شود */
+.hk-thrown{width:64px;height:90px;transform-origin:50% 50%;will-change:transform}
+.hk-thrown>.hk-card{left:0;top:0}
+/* سایهٔ برگ در هوا: گرادیان نرم به جای filter:blur که روی گوشی هر فریم گران است */
+.hk-thrown .air{position:absolute;inset:-7px;border-radius:16px;background:radial-gradient(closest-side,rgba(0,0,0,.6),rgba(0,0,0,.42) 45%,rgba(0,0,0,0));opacity:0}
+/* دسته برگ های برده شده هر تیم (روی هم، ضربدری مثل بازی واقعی) */
+.hk-stack{position:absolute;width:60px;height:60px;z-index:1;pointer-events:none}
+/* زدن روی دسته = دیدن دست قبل (hokm.js) */
+.hk-stack:not(:empty){pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:12px}
+.hk-stack:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.hk-stack.us{left:12px;bottom:76px}
+.hk-stack.them{right:12px;top:12px}
+.hk-stack .hk-back{font-size:30px;left:15px;top:9px}
+.hk-stack .n{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);z-index:30;padding:0 7px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;font-weight:800;line-height:18px;white-space:nowrap}
+.hk-stack .hk-back.drop{animation:hk-drop .35s cubic-bezier(.2,.8,.3,1.2) both}
+@keyframes hk-drop{from{opacity:0;translate:0 -14px;scale:1.25}}
+/* بادبزن کوچک پشت ورق کنار هر حریف */
+.hk-fan{position:relative;pointer-events:none}
+.hk-fan .hk-back{box-shadow:0 1px 0 rgba(255,255,255,.35),0 2px 4px rgba(0,0,0,.4)}
+.hk-fan.top{width:96px;height:46px;margin-top:3px;transform:rotate(180deg)}  /* رو به خود یار: پایه بادبزن سمت او */
+.hk-fan.top .hk-back{font-size:28px;left:calc(50% - 14px);top:2px;transform-origin:50% 120%}
+.hk-fan.side{width:60px;height:86px;margin-top:4px}
+.hk-fan.side .hk-back{font-size:28px;left:calc(50% - 14px);top:calc(50% - 20px)}
+.hk-fly{position:fixed;inset:0;pointer-events:none;z-index:30}
+.hk-fly>*{position:fixed}
+
+/* نتیجه دست و بازی */
+.hk-res{display:grid;justify-items:center;gap:var(--space-2);text-align:center}
+.hk-res .ic{width:68px;height:68px;border-radius:22px;display:grid;place-items:center;background:var(--coin-tint);color:var(--coin-text)}
+.hk-res .ic.lost{background:var(--surface-sunk);box-shadow:none;color:var(--ink-muted)}
+.hk-res .ic svg{width:34px;height:34px}
+.hk-res h2{font-size:22px;line-height:30px;font-weight:800}
+.hk-res p{font-size:13.5px;color:var(--ink-muted)}
+.hk-res .kot{padding:2px 12px;border-radius:999px;background:var(--gold);color:var(--gold-ink);font-size:13px;font-weight:800}
+.hk-bars{width:100%;display:grid;gap:10px;margin-top:var(--space-1)}
+.hk-bar{display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:800}
+.hk-bar>span{width:38px;text-align:start}
+.hk-bar>b{width:26px}
+.hk-bar .seg7{flex:1;display:grid;gap:4px;direction:rtl}
+.hk-bar .seg7 i{height:10px;border-radius:5px;background:rgba(255,255,255,.12)}
+.hk-bar.us .seg7 i.on{background:var(--gold)}
+.hk-bar.them .seg7 i.on{background:#FF9AA4}
+.hk-tricks{display:flex;justify-content:center;gap:var(--space-5);padding:10px 16px;border-radius:18px;background:var(--surface-sunk);width:100%;box-sizing:border-box}
+.hk-tricks div{display:grid;justify-items:center}
+.hk-tricks b{font-size:30px;line-height:34px;font-weight:800}
+.hk-tricks span{font-size:11.5px;color:var(--ink-muted)}
+body.hokm .sheet{color:var(--ink)}
+/* صفحهٔ کوتاه: از ارتفاع پایدار (کلاس h700 روی html از gc.js)، نه max-height که با باز شدن کیبورد گفتگو عوض می شود */
+.h700 .hk-hand{height:132px}
+.h700 .hk-seat .avatar{--size:44px}
+.h700 .hk-score{height:56px}
+
+/* ---------- انتخاب حاکم (آس کشی)، حاکم در حال انتخاب حکم، اعلام حکم ---------- */
+.hk-pile .hk-back{position:absolute}
+.hk-pile .hk-back.deck{box-shadow:2px 2px 0 #fff,4px 4px 0 rgba(0,0,0,.25),0 8px 16px rgba(0,0,0,.35)}
+.hk-pile .hk-card.drawn{transition:filter .25s}
+.hk-pile .hk-card.dim{filter:brightness(.6) saturate(.6)}
+.hk-pile .hk-card.ace{box-shadow:0 0 0 3px var(--gold);animation:hk-ace .8s ease-in-out infinite alternate}
+@keyframes hk-ace{to{box-shadow:0 0 0 5px var(--gold)}}
+.hk-stage{position:absolute;inset:0;display:grid;place-items:center;z-index:60;pointer-events:none}
+.hk-crowned{position:relative;width:176px;box-sizing:border-box;padding:16px 10px 12px;border-radius:22px;background:rgba(8,38,22,.82);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  box-shadow:inset 0 0 0 1.5px rgba(245,196,81,.75);display:grid;justify-items:center;gap:5px;text-align:center;animation:hk-rise .55s cubic-bezier(.2,1.4,.4,1) both}
+.hk-crowned::before{content:"";position:absolute;left:50%;top:44px;width:260px;height:260px;margin:-130px;border-radius:50%;z-index:-1;
+  background:repeating-conic-gradient(rgba(245,196,81,.24) 0 9deg,transparent 9deg 18deg);
+  -webkit-mask:radial-gradient(circle,#000 20%,transparent 68%);mask:radial-gradient(circle,#000 20%,transparent 68%);animation:hk-spin 7s linear infinite}
+.hk-crowned .kick+.who{margin-top:16px}
+.hk-crowned .kick{font-size:11px;font-weight:700;padding:1px 10px;border-radius:999px;background:rgba(255,255,255,.12);color:rgba(255,255,255,.9)}
+.hk-crowned b{font-size:16px;line-height:22px;font-weight:800;color:#FFE08F}
+.hk-crowned small{font-size:11.5px;line-height:17px;color:rgba(255,255,255,.82)}
+.who{position:relative;display:inline-grid;place-items:center}
+.who .avatar{--size:56px}
+.who .cr{position:absolute;top:-15px;left:50%;width:28px;height:28px;margin-left:-14px;border-radius:50%;display:grid;place-items:center;background:var(--gold);box-shadow:0 0 0 2px #0c3a22;animation:hk-bob 1.1s ease-in-out infinite alternate}
+.who .cr svg{width:16px;height:16px}
+@keyframes hk-bob{from{transform:translateY(0) rotate(-6deg)}to{transform:translateY(-4px) rotate(6deg)}}
+@keyframes hk-rise{from{opacity:0;transform:scale(.6) translateY(16px)}}
+@keyframes hk-spin{to{transform:rotate(360deg)}}
+.hk-flycrown{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--gold);box-shadow:0 0 0 3px rgba(0,0,0,.18);z-index:40}
+.hk-flycrown svg{width:19px;height:19px}
+
+.hk-choosing{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;animation:hk-rise .45s ease-out both}
+.hk-orbit{position:relative;width:136px;height:136px;display:grid;place-items:center;margin-bottom:2px}
+.hk-orbit::before{content:"";position:absolute;inset:14px;border-radius:50%;border:1.5px dashed rgba(255,255,255,.28)}
+.hk-orbit .ring{position:absolute;inset:0;animation:hk-spin 6s linear infinite}
+.hk-orbit .ring>span{position:absolute;width:36px;height:36px;margin:-18px;border-radius:50%;background:#fff;display:grid;place-items:center;
+  animation:hk-spin 6s linear infinite reverse,hk-think 2.4s ease-in-out infinite}
+.hk-orbit .ring>span svg{width:21px;height:21px}
+.hk-orbit .ring .o0{left:50%;top:14px}.hk-orbit .ring .o1{left:calc(100% - 14px);top:50%;animation-delay:0s,.6s}
+.hk-orbit .ring .o2{left:50%;top:calc(100% - 14px);animation-delay:0s,1.2s}.hk-orbit .ring .o3{left:14px;top:50%;animation-delay:0s,1.8s}
+@keyframes hk-think{0%,70%,100%{box-shadow:0 0 0 0 var(--gold)}20%{box-shadow:0 0 0 3px var(--gold)}}
+.hk-choosing b{font-size:14px;line-height:20px;font-weight:800}
+.hk-choosing small{font-size:11.5px;line-height:17px;color:rgba(255,255,255,.75);max-width:196px}
+.hk-dots::after{content:"";display:inline-block;width:1.2em;text-align:start;animation:hk-dots 1.2s steps(4,end) infinite}
+@keyframes hk-dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+
+.hk-pick .pick-cr{width:30px;height:30px;margin-bottom:-4px;border-radius:50%;display:grid;place-items:center;background:var(--gold);box-shadow:none;animation:hk-bob 1.1s ease-in-out infinite alternate}
+.hk-pick .pick-cr svg{width:20px;height:20px}
+.hk-pick .suits button{animation:hk-rise .4s cubic-bezier(.2,1.4,.4,1) both}
+.hk-pick .suits button:nth-child(2){animation-delay:.06s}.hk-pick .suits button:nth-child(3){animation-delay:.12s}.hk-pick .suits button:nth-child(4){animation-delay:.18s}
+.hk-pick .suits button[aria-pressed="true"]{transform:translateY(-2px) scale(1.04)}
+
+.hk-reveal{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center}
+.hk-reveal .rays{position:absolute;left:50%;top:42%;width:320px;height:320px;margin:-160px;border-radius:50%;
+  background:repeating-conic-gradient(rgba(245,196,81,.3) 0 9deg,transparent 9deg 18deg);
+  -webkit-mask:radial-gradient(circle,#000 16%,transparent 66%);mask:radial-gradient(circle,#000 16%,transparent 66%);animation:hk-spin 9s linear infinite,hk-fade .5s ease-out both}
+@keyframes hk-fade{from{opacity:0}}
+.hk-reveal .big{position:relative;width:108px;height:108px;border-radius:50%;background:#fff;display:grid;place-items:center;
+  box-shadow:0 0 0 5px var(--gold)}
+.hk-reveal .big svg{width:62px;height:62px}
+.hk-reveal .big::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:3px solid var(--gold);animation:hk-ring 1.1s ease-out .35s 2 both}
+@keyframes hk-ring{from{transform:scale(1);opacity:1}to{transform:scale(1.9);opacity:0}}
+.hk-reveal b{position:relative;margin-top:8px;font-size:23px;line-height:30px;font-weight:800;color:#FFE08F;animation:hk-rise .5s .3s both}
+.hk-reveal small{position:relative;font-size:12px;color:rgba(255,255,255,.88);animation:hk-rise .5s .4s both}
+@media (prefers-reduced-motion:reduce){.hk-orbit .ring,.hk-orbit .ring>span,.hk-crowned::before,.hk-reveal .rays,.who .cr,.hk-pick .pick-cr{animation:none}}
+
+/* ---------- صفحه پایان بازی ----------
+   به سبک جعبهٔ لابی: سر صفحه «در جعبه» است (ماهوت میز خود بازیکن، مدال، نور چرخان و ریزش خال ها)،
+   بقیه (دو تیم، جایزه، آمار، دکمه ها) روی رنگ های اپ (روشن یا تیره، سبز حکم؛ gc-ui) */
+.hk-end{position:fixed;inset:0;z-index:70;overflow:hidden auto;color:var(--ink);display:flex;justify-content:center;background:var(--ground);animation:hke-in .35s ease-out both}
+@keyframes hke-in{from{opacity:0}}
+.hk-end .e-in{position:relative;z-index:2;width:100%;max-width:440px;box-sizing:border-box;display:flex;flex-direction:column;gap:12px;
+  padding:0 16px calc(18px + max(var(--sa-env-b),var(--sa-b,0px)))}
+.hk-end .e-in>*{animation:hke-up .5s cubic-bezier(.2,.8,.3,1) both}
+.hk-end .e-in>:nth-child(2){animation-delay:.18s}.hk-end .e-in>:nth-child(3){animation-delay:.3s}.hk-end .e-in>:nth-child(4){animation-delay:.4s}.hk-end .e-in>:nth-child(5){animation-delay:.5s}
+@keyframes hke-up{from{opacity:0;transform:translateY(18px)}}
+/* در جعبه */
+.hk-end .e-hd{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;color:#fff;
+  margin:0 -16px 4px;padding:calc(24px + var(--sa-t,0px) + var(--csa-t,0px)) 18px 26px;border-radius:0 0 30px 30px;
+  background:radial-gradient(90% 70% at 50% 28%,var(--glow,rgba(245,196,81,.32)),transparent 70%),
+    radial-gradient(130% 120% at 50% 30%,var(--f2,#1E6B3A) 0%,var(--f3,#0F3F1D) 70%,#06140b 100%);
+  box-shadow:0 12px 26px -18px rgba(0,0,0,.6)}
+.hk-end.lose .e-hd{--glow:rgba(140,170,255,.16)}
+.hk-end.lose .e-hd::after{content:"";position:absolute;inset:0;z-index:-1;background:rgba(10,14,30,.32);pointer-events:none}
+.hk-end.draw .e-hd{--glow:rgba(255,255,255,.14)}
+/* نور چرخان پشت مدال */
+.hk-end .e-rays{position:absolute;left:50%;top:calc(76px + var(--sa-t,0px) + var(--csa-t,0px));width:760px;height:760px;margin:-380px 0 0 -380px;z-index:-1;pointer-events:none;opacity:.55;
+  background:repeating-conic-gradient(from 0deg,rgba(255,226,154,.22) 0 9deg,transparent 9deg 24deg);
+  -webkit-mask:radial-gradient(circle,#000 0,rgba(0,0,0,.6) 28%,transparent 62%);mask:radial-gradient(circle,#000 0,rgba(0,0,0,.6) 28%,transparent 62%);
+  animation:hke-spin 26s linear infinite}
+@keyframes hke-spin{to{transform:rotate(360deg)}}
+/* ریزش خال ها */
+.hk-end .e-cf{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.hk-end .e-cf i{position:absolute;top:-30px;opacity:0;animation:hke-fall var(--cft) cubic-bezier(.35,.1,.6,1) var(--d) 2 both}
+.hk-end .e-cf svg{display:block;width:100%;height:100%}
+@keyframes hke-fall{0%{opacity:0;transform:translate(0,0) rotate(var(--r))}8%{opacity:1}
+  50%{transform:translate(var(--w),55vh) rotate(calc(var(--r) + 200deg))}100%{opacity:.9;transform:translate(calc(var(--w) * -.4),110vh) rotate(calc(var(--r) + 420deg))}}
+.hk-end .e-medal{width:104px;height:104px;border-radius:50%;display:grid;place-items:center;margin-bottom:6px;
+  background:radial-gradient(circle at 35% 30%,#FFF1BF 0,#F5C451 38%,#C9901F 100%);box-shadow:none;
+  animation:hke-pop .7s cubic-bezier(.2,1.6,.4,1) .05s both}
+.hk-end .e-medal>span{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;color:#7A5200;background:radial-gradient(circle at 50% 40%,#FFE7A0,#EDB43C);box-shadow:none}
+.hk-end .e-medal svg{width:44px;height:44px}
+.hk-end.lose .e-medal,.hk-end.draw .e-medal{background:radial-gradient(circle at 35% 30%,#E7ECF7 0,#9AA6C2 45%,#5D6886 100%);box-shadow:none}
+.hk-end.lose .e-medal>span,.hk-end.draw .e-medal>span{color:#3B4562;background:radial-gradient(circle at 50% 40%,#F1F4FA,#B9C3DA)}
+@keyframes hke-pop{0%{transform:scale(.2) rotate(-25deg);opacity:0}100%{transform:none;opacity:1}}
+.hk-end .e-kick{font-size:12px;font-weight:700;letter-spacing:.02em;color:rgba(255,255,255,.7)}
+.hk-end h1{margin:0;font-family:var(--font-rokh);font-size:40px;line-height:50px;font-weight:900}
+.hk-end.win h1{background:linear-gradient(180deg,#FFF7DA 0%,#FFD66B 55%,#F2A922 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;}
+.hk-end .e-hd p{font-size:14px;line-height:22px;color:rgba(255,255,255,.85);max-width:300px}
+/* دو تیم */
+.hk-end .e-teams{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;margin-top:8px}
+.hk-end .e-tm{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:18px 8px 12px;border-radius:22px;
+  background:var(--surface);box-shadow:0 0 0 1px var(--line);min-width:0}
+.hk-end .e-tm.e-won{background:color-mix(in srgb,var(--gold) 12%,var(--surface));box-shadow:0 0 0 2px var(--gold)}
+.hk-end .e-rib{position:absolute;top:-11px;left:50%;transform:translateX(-50%);display:inline-flex;align-items:center;gap:4px;padding:2px 10px 2px 8px;border-radius:999px;
+  background:#F5C451;color:#3A2A00;font-size:11.5px;font-weight:800;white-space:nowrap}
+.hk-end .e-rib svg{width:13px;height:13px}
+.hk-end .e-duo{display:flex;direction:ltr}
+.hk-end .e-duo .avatar{--size:46px;padding:3px}
+.hk-end .e-duo .avatar+.avatar{margin-left:-12px}
+.hk-end .e-sc{font-family:var(--font-rokh);font-size:44px;line-height:50px;font-weight:900;margin-top:8px}
+.hk-end .e-tm:not(.e-won) .e-sc{color:var(--ink-muted)}
+.hk-end .e-nm{font-size:12px;font-weight:700;color:var(--ink-muted);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hk-end .e-vs{font-size:13px;font-weight:800;color:var(--ink-muted)}
+/* جایزه */
+.hk-end .e-rw{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:20px;background:var(--surface);box-shadow:0 0 0 1px var(--line)}
+.hk-end .e-rw>span:last-child{display:flex;flex-direction:column;min-width:0}
+.hk-end .e-rw b{font-size:17px;font-weight:900}
+.hk-end .e-rw small{font-size:12px;color:var(--ink-muted)}
+.hk-end .e-rw .e-ic{width:44px;height:44px;flex:none;border-radius:14px;display:grid;place-items:center;background:var(--acc-tint);color:var(--acc-deep)}
+.hk-end .e-rw .e-ic svg{width:22px;height:22px}
+.hk-end .e-rw.e-gold{background:var(--coin-tint);box-shadow:0 0 0 1.5px color-mix(in srgb,var(--gold) 70%,transparent)}
+.hk-end .e-rw.e-gold b{font-family:var(--font-rokh);font-size:26px;line-height:32px;color:var(--coin-text);direction:ltr;text-align:right}
+.hk-end .e-coin{flex:none;animation:hke-coin 1.2s cubic-bezier(.3,1.4,.5,1) .7s both}
+.hk-end .e-coin .coin{display:block;width:46px;height:46px}
+.hk-end .e-coin svg{display:block;width:46px;height:46px}
+@keyframes hke-coin{0%{transform:rotateY(0) scale(.3);opacity:0}60%{transform:rotateY(540deg) scale(1.1);opacity:1}100%{transform:rotateY(720deg) scale(1)}}
+.hk-end .e-rw.e-dim b{color:var(--danger)}
+/* آمار */
+.hk-end .e-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.hk-end .e-stats>div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;border-radius:18px;background:var(--surface);box-shadow:0 0 0 1px var(--line)}
+.hk-end .e-stats .e-ic{color:var(--coin-text)}
+.hk-end .e-stats .e-ic svg{width:18px;height:18px;display:block}
+.hk-end .e-stats b{font-size:19px;font-weight:900;line-height:26px}
+.hk-end .e-stats small{font-size:11px;color:var(--ink-muted)}
+/* دکمه ها */
+.hk-end .e-acts{display:grid;gap:10px;margin-top:4px}
+.hk-end .e-go{display:grid;place-items:center;min-height:56px;border-radius:28px;font-size:17px;font-weight:900;color:var(--acc-ink);text-decoration:none;background:var(--acc);box-shadow:none}
+.hk-end .e-go:active{transform:scale(.97)}
+.hk-end .e-home{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:25px;color:var(--ink);text-decoration:none;font-size:15px;font-weight:800;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+.hk-end .e-home svg{width:20px;height:20px}
+@media (prefers-reduced-motion:reduce){.hk-end .e-rays{animation:none}.hk-end .e-in>*,.hk-end .e-medal,.hk-end .e-coin{animation:none}}
+
+/* ---------- برگه خروج (رنگ های اپ، روشن یا تیره، با سبز حکم؛ gc-ui) ---------- */
+.hk-exit{position:fixed;inset:0;z-index:65;display:flex;align-items:flex-end;justify-content:center;background:var(--scrim);animation:hke-in .2s ease-out both}
+.hk-exit.out{animation:hkx-out .2s ease-in both}
+@keyframes hkx-out{to{opacity:0}}
+.hk-exit .x-sh{width:100%;max-width:480px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;color:var(--ink);
+  padding:10px 18px calc(18px + max(var(--sa-env-b),var(--sa-b,0px)));border-radius:28px 28px 0 0;
+  background:var(--surface);box-shadow:0 -1px 0 var(--line),0 -18px 40px -20px rgba(0,0,0,.45);
+  animation:hkx-up .32s cubic-bezier(.2,.9,.3,1) both}
+.hk-exit.out .x-sh{animation:hkx-down .2s ease-in both}
+@keyframes hkx-up{from{transform:translateY(100%)}}
+@keyframes hkx-down{to{transform:translateY(100%)}}
+.hk-exit .x-grab{width:42px;height:5px;border-radius:3px;background:var(--line);margin-bottom:6px}
+.hk-exit .x-swap{display:flex;align-items:center;gap:10px;direction:rtl}
+.hk-exit .x-swap .avatar{--size:58px;padding:3px}
+.hk-exit .x-arr{display:flex;gap:5px;direction:rtl}
+.hk-exit .x-arr i{width:7px;height:7px;border-radius:50%;background:var(--acc);animation:hkx-dot 1.2s ease-in-out infinite}
+.hk-exit .x-arr i:nth-child(2){animation-delay:.15s}.hk-exit .x-arr i:nth-child(3){animation-delay:.3s}
+@keyframes hkx-dot{0%,100%{opacity:.25;transform:scale(.8)}40%{opacity:1;transform:scale(1.15)}}
+.hk-exit h2{margin:4px 0 0;font-family:var(--font-rokh);font-size:23px;line-height:32px;font-weight:900}
+.hk-exit p{font-size:13.5px;line-height:22px;color:var(--ink-muted);max-width:310px}
+.hk-exit .x-opts{display:grid;gap:8px;width:100%;margin-top:4px}
+.hk-exit .x-opt{display:flex;align-items:center;gap:12px;width:100%;padding:12px 12px;border-radius:18px;text-align:start;color:var(--ink);background:var(--surface-sunk);transition:background .15s,box-shadow .15s}
+.hk-exit .x-opt:active{transform:scale(.985)}
+.hk-exit .x-opt>span:last-child{display:flex;flex-direction:column;min-width:0}
+.hk-exit .x-opt b{font-size:15px;font-weight:800}
+.hk-exit .x-opt small{font-size:12px;line-height:18px;color:var(--ink-muted)}
+.hk-exit .x-opt .x-ic{width:42px;height:42px;flex:none;border-radius:14px;display:grid;place-items:center;background:var(--surface);color:var(--acc-deep);box-shadow:0 0 0 1px var(--line)}
+.hk-exit .x-opt .x-ic svg{width:21px;height:21px}
+.hk-exit .x-opt.x-bad .x-ic{background:color-mix(in srgb,var(--danger) 13%,var(--surface));color:var(--danger);box-shadow:none}
+.hk-exit .x-opt.x-bad b{color:var(--danger)}
+.hk-exit .x-opt.x-bad.x-arm{background:color-mix(in srgb,var(--danger) 12%,var(--surface));box-shadow:inset 0 0 0 1.5px var(--danger);animation:hkx-shake .3s}
+@keyframes hkx-shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.hk-exit .x-stay{width:100%;min-height:54px;margin-top:4px;border-radius:27px;font-size:16px;font-weight:900;color:var(--acc-ink);background:var(--acc);box-shadow:none}
+.hk-exit .x-stay:active{transform:scale(.97)}
+.hk-exit .x-fine{font-size:11.5px;line-height:18px;color:var(--ink-muted)}
+
+/* دست قبل: ۴ برگ دور قبل هر کدام سمت کسی که انداخته، با ترتیب و تاج برنده */
+.hk-last{position:absolute;inset:-6px -26px;z-index:70;border-radius:22px;background:rgba(4,18,12,.9);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);animation:pop-in .16s ease-out}
+.hk-last .t{position:absolute;top:8px;right:12px;font-size:12px;font-weight:800;color:#FFE08F}
+.hk-last .slot{position:absolute;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:3px}
+.hk-last .slot.win .hk-card{box-shadow:0 0 0 3px var(--gold),0 8px 18px rgba(0,0,0,.4)}
+.hk-last .slot>b{display:flex;align-items:center;gap:4px;max-width:104px;padding:0 7px 0 3px;border-radius:999px;background:rgba(0,0,0,.5);color:#fff;font-size:10.5px;line-height:18px;font-weight:700}
+.hk-last .slot>b span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hk-last .no{flex:none;width:15px;height:15px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#14261C;font-style:normal;font-size:10px;line-height:1;font-weight:900}
+.hk-last .cr{position:absolute;top:-8px;right:-8px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--gold);box-shadow:0 0 0 2px rgba(0,0,0,.25)}
+.hk-last .cr svg{width:13px;height:13px}
+
+/* جشن کوت */
+.hk-kotfx{display:grid;justify-items:center;gap:6px;transform:translate(-50%,-50%);text-align:center;pointer-events:none;z-index:40;white-space:nowrap}
+.hk-kotfx b{font-family:var(--font-rokh);font-size:58px;line-height:1.1;color:#FFD95E;text-shadow:0 0 26px rgba(255,200,60,.75),0 4px 0 rgba(0,0,0,.35)}
+.hk-kotfx.them b{color:#E8EEF5;text-shadow:0 0 18px rgba(160,190,230,.5),0 4px 0 rgba(0,0,0,.35)}
+.hk-kotfx span{padding:3px 12px;border-radius:999px;background:rgba(0,0,0,.45);color:#fff;font-size:13px;font-weight:800}
+
+/* برق ورق: نوار نور با کج کردن گوشی روی ورق می لغزد (--sp جای نوار، --so پیدایی؛ hokm.js «برق ورق ها»)؛
+   روی سرباز و بی‌بی و شاه رنگین کمانی */
+.hk-card .gloss::after{content:"";position:absolute;inset:-60%;opacity:var(--so,0);
+  /* کاغذ سفید از سفید روشن تر نمی شود: بیرون نوار کمی تیره تر است تا نور دیده شود */
+  background:linear-gradient(115deg,rgba(24,32,52,.07) 0%,rgba(24,32,52,.07) 39%,rgba(255,255,255,.4) 50%,rgba(24,32,52,.07) 61%,rgba(24,32,52,.07) 100%);
+  transform:translate(calc(var(--sp,0) * 40%),calc(var(--sp,0) * 19%))}
+.hk-card.court .gloss::after{background:linear-gradient(115deg,rgba(24,32,52,.07) 0%,rgba(24,32,52,.07) 32%,rgba(255,92,170,.26) 40%,rgba(255,226,120,.34) 46%,rgba(255,255,255,.42) 50%,rgba(110,230,255,.32) 55%,rgba(150,120,255,.26) 60%,rgba(24,32,52,.07) 68%,rgba(24,32,52,.07) 100%)}
+@media (prefers-reduced-motion:reduce){.hk-card .gloss::after{display:none}}
